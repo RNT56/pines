@@ -71,8 +71,8 @@ Vault retrieval stores both FP16 embeddings and compressed TurboQuant vector cod
 
 The app links MLX through exact fork pins in `project.yml`:
 
-- `https://github.com/RNT56/mlx-swift` at `96906d0cf2873ead92f25877b494a82757c51302`
-- `https://github.com/RNT56/mlx-swift-lm` at `af4d7afde37c935788740d2e765ecb1b057e78dc`
+- `https://github.com/RNT56/mlx-swift` at `36e579115ae9c9d254f93b2be646efa37fccfb34`
+- `https://github.com/RNT56/mlx-swift-lm` at `76c5db10de2f974dd148ab17c3b7cfa9b8264ad0`
 
 Compatibility implementations for model families not yet present in linked MLX packages are split into `MLXCompatibleModels+Llama4.swift` and `MLXCompatibleModels+DeepseekV4.swift`.
 
