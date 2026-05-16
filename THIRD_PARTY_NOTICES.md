@@ -2,14 +2,14 @@
 
 This file documents third-party software dependencies used by Pines. The Pines repository license does not relicense third-party software. Each dependency remains available under its own license.
 
-This inventory is based on `project.yml`, `Package.swift`, dependency manifests, and the package graph resolved by `xcodebuild -resolvePackageDependencies` on May 15, 2026. No `Package.resolved` file is currently committed; when dependency resolution is pinned, update this file against the committed resolved package versions.
+This inventory is based on `project.yml`, `Package.swift`, dependency manifests, the committed package lockfile, and the package graph resolved by `xcodebuild -resolvePackageDependencies` on May 16, 2026. The Swift package lockfile covers package/test dependencies; the iOS app MLX fork dependencies are exact revision pins in `project.yml`.
 
 ## Direct Swift Package Dependencies
 
 | Package | Source | Version or revision | Products used | License | Notice |
 | --- | --- | --- | --- | --- | --- |
-| MLXSwift | <https://github.com/RNT56/mlx-swift> | `8021b39a360b5dfc8dafe6357270e2bf3903c48f` | `MLX`, `MLXNN` | MIT | Copyright (c) 2023 ml-explore |
-| MLXSwiftLM | <https://github.com/RNT56/mlx-swift-lm> | `8d00381f49b96eda5527ee0f6aebce3bd29b7b4c` | `MLXLLM`, `MLXVLM`, `MLXEmbedders`, `MLXLMCommon` | MIT | Copyright (c) 2024 ml-explore |
+| MLXSwift | <https://github.com/RNT56/mlx-swift> | `3ee44c63efe8a07edd37ee44a82af7be1d455e91` | `MLX`, `MLXNN` | MIT | Copyright (c) 2023 ml-explore |
+| MLXSwiftLM | <https://github.com/RNT56/mlx-swift-lm> | `d8415d71f1830b3aafa41379160b48dde7fd1223` | `MLXLLM`, `MLXVLM`, `MLXEmbedders`, `MLXLMCommon` | MIT | Copyright (c) 2024 ml-explore |
 | SwiftHuggingFace | <https://github.com/huggingface/swift-huggingface.git> | `0.9.0`, with `Xet` trait enabled through `PinesHubXetSupport` | `HuggingFace` | Apache-2.0 | See Apache-2.0 text below. |
 | SwiftTransformers | <https://github.com/huggingface/swift-transformers> | `1.3.2` | `Tokenizers` | Apache-2.0 | See Apache-2.0 text below. |
 | GRDB | <https://github.com/groue/GRDB.swift.git> | `7.10.0` | `GRDB` | MIT | Copyright (C) 2015-2025 Gwendal Roué |
