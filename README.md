@@ -36,8 +36,8 @@ The app is split into production seams:
 
 The iOS app links the maintained MLX forks through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `3ee44c63efe8a07edd37ee44a82af7be1d455e91`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `d8415d71f1830b3aafa41379160b48dde7fd1223`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `96906d0cf2873ead92f25877b494a82757c51302`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `af4d7afde37c935788740d2e765ecb1b057e78dc`
 
 These pins are intentional because the app consumes additive TurboQuant and compatibility APIs that are not assumed to exist in upstream package releases yet.
 

@@ -1122,7 +1122,7 @@
 			repositoryURL = "https://github.com/RNT56/mlx-swift";
 			requirement = {
 				kind = revision;
-				revision = 3ee44c63efe8a07edd37ee44a82af7be1d455e91;
+				revision = 96906d0cf2873ead92f25877b494a82757c51302;
 			};
 		};
 		E269A44A2AF006274BF5A1DD /* XCRemoteSwiftPackageReference "mlx-swift-lm" */ = {
@@ -1130,7 +1130,7 @@
 			repositoryURL = "https://github.com/RNT56/mlx-swift-lm";
 			requirement = {
 				kind = revision;
-				revision = d8415d71f1830b3aafa41379160b48dde7fd1223;
+				revision = af4d7afde37c935788740d2e765ecb1b057e78dc;
 			};
 		};
 		ED47E05C90C98D4D028DE9BB /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
