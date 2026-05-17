@@ -19,7 +19,8 @@ The repository contains:
 - `Sources/PinesCoreTestRunner/`: framework-free checks for the non-UI production contracts.
 - `.github/workflows/`: CI, GitHub Release, and MLX upstream reachability automation.
 - `project.yml`: XcodeGen configuration for the iOS project.
-- `Package.resolved`: committed SwiftPM lockfile for the package/test graph. The iOS app MLX fork pins live in `project.yml` as exact revisions.
+- `Package.resolved`: committed SwiftPM lockfile for package/test checks.
+- `Pines.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`: committed Xcode app lockfile for the deployed iOS graph. The iOS app MLX fork pins live in `project.yml` as exact revisions.
 
 ## Architecture
 
@@ -37,8 +38,8 @@ The app is split into production layers:
 
 The iOS app links the maintained MLX forks through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `08be729119bf830c321b2df372542c4cf60e2ab8`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `05b75f3f11952031c71d804eddceed8c8abbbcb7`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `38394a315e2503a50814968b691e6f24214b197d`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `4dc1058c736e01173a51ac0e52520ff1aa196e50`
 - Nested `mlx` inside `MLXSwift`: `f3bf91eb481c20e6357b7330e0d1f48514817400`
 
 These pins are intentional because the app consumes additive TurboQuant and compatibility APIs that are not assumed to exist in upstream package releases yet.
@@ -88,7 +89,7 @@ The repository keeps `PinesCoreTestRunner` as a framework-light smoke runner for
 
 ## CI And Releases
 
-CI runs on pull requests, pushes to `main`, and manual dispatch. It performs public-repo hygiene checks, including privacy-manifest linting, builds the Swift package with automatic package resolution disabled, runs `swift test`, runs `PinesCoreTestRunner`, regenerates the Xcode project, checks generated-project drift, resolves Xcode package dependencies, builds the iOS app without signing, builds simulator smoke tests, and runs those tests when an iPhone simulator is available on the `macos-26` runner.
+CI runs on pull requests, pushes to `main`, and manual dispatch. It performs public-repo hygiene checks, including privacy-manifest linting, builds the Swift package with automatic package resolution disabled, runs `swift test`, runs `PinesCoreTestRunner`, regenerates the Xcode project, checks generated-project drift, resolves the committed Xcode deployment package graph from `Pines.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`, builds the iOS app without signing, builds simulator smoke tests, and runs those tests when an iPhone simulator is available on the `macos-26` runner.
 
 GitHub Releases are tag-driven. Push a semantic tag such as `v0.1.0` to run release validation and publish a source/developer-preview release with checksums:
 
