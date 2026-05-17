@@ -36,10 +36,12 @@ The app is split into production layers:
 
 The iOS app links the maintained MLX forks through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `36e579115ae9c9d254f93b2be646efa37fccfb34`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `76c5db10de2f974dd148ab17c3b7cfa9b8264ad0`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `08be729119bf830c321b2df372542c4cf60e2ab8`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `05b75f3f11952031c71d804eddceed8c8abbbcb7`
+- Nested `mlx` inside `MLXSwift`: `f3bf91eb481c20e6357b7330e0d1f48514817400`
 
 These pins are intentional because the app consumes additive TurboQuant and compatibility APIs that are not assumed to exist in upstream package releases yet.
+Use `tools/update-mlx-pins.sh` to move the reproducible SHAs and regenerate `Pines.xcodeproj`; CI checks that `project.yml` and the generated project agree, that the pins are not below the known-good minimums, and that the nested `mlx` submodule is the expected revision. Renovate is configured to propose pin updates by PR instead of moving app builds to branch references.
 
 ## Design System
 

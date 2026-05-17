@@ -8,12 +8,15 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - Runtime profiles are adapted from `hw.machine`, memory, thermal state, Low Power Mode, Metal architecture, MLX working-set size, and the MLX TurboQuant self-test. Device names are diagnostic hints; verified MLX capabilities decide whether compressed Metal attention is active.
 - 6 GB A16-class devices use compact defaults. A17 Pro, A18, A18 Pro, A19, A19 Pro thin, A19 Pro sustained, and future verified devices get progressively larger prefill and context defaults, with conservative downshifts under thermal, Low Power Mode, or available-memory pressure.
 - iOS memory warnings stop the active local run and unload transient MLX containers through the runtime bridge.
-- Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. These are the currently reachable Schtack-maintained forks from this environment.
+- Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
-  - `RNT56/mlx-swift`: `36e579115ae9c9d254f93b2be646efa37fccfb34`
-  - `RNT56/mlx-swift-lm`: `76c5db10de2f974dd148ab17c3b7cfa9b8264ad0`
+  - `RNT56/mlx-swift`: `08be729119bf830c321b2df372542c4cf60e2ab8`
+  - `RNT56/mlx-swift-lm`: `05b75f3f11952031c71d804eddceed8c8abbbcb7`
+  - Nested `mlx` inside `RNT56/mlx-swift`: `f3bf91eb481c20e6357b7330e0d1f48514817400`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.
 - `mlx-swift-lm` exposes `KVCacheStrategy.turboQuant`, `TurboQuantKVCache`, a raw-free physical-slot `RotatingTurboQuantKVCache` for supported `.metalPolarQJL` `maxKVSize` paths, prompt-cache serialization hooks, `TurboQuantCompressedKVCacheProtocol`, and `GenerateParameters` fields for cache strategy, preset, requested backend selection, device-adaptive optimization policy, and compressed-attention diagnostics.
+- The app-level runtime smoke tests link MLX/MLXLMCommon, assert those fixed pins are present, validate high-bit TurboQuant seed propagation, and run a tiny Metal codec round trip when the executing device exposes the TurboQuant Metal codec.
+- `tools/update-mlx-pins.sh` advances the reproducible SHAs, regenerates `Pines.xcodeproj`, and can run the package plus iOS smoke-test checks. Renovate proposes these pin moves by PR instead of switching Pines to non-reproducible branch pins.
 - Pine requests the paper-exact `metalPolarQJL` backend by default. Devices with Metal compressed-attention support report the direct compressed attention path; unsupported shapes or devices use the existing MLX packed quantized-matmul fallback.
 
 ## Vault Retrieval
