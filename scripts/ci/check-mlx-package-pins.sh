@@ -3,18 +3,21 @@ set -euo pipefail
 
 MLX_SWIFT_REPO="${MLX_SWIFT_REPO:-https://github.com/RNT56/mlx-swift}"
 MLX_SWIFT_LM_REPO="${MLX_SWIFT_LM_REPO:-https://github.com/RNT56/mlx-swift-lm}"
-MLX_SWIFT_MIN_REVISION="cd634260267dcd8e691bcb2ef9088c2050ca1f99"
-MLX_SWIFT_LM_MIN_REVISION="4faaaa5968c23c324b4a267b2af050767a4fcdd1"
-MLX_SWIFT_NESTED_MLX_REVISION="f3bf91eb481c20e6357b7330e0d1f48514817400"
+MLX_SWIFT_MIN_REVISION="7ff42964f0e3bdb700c071f66faa865bde6abfae"
+MLX_SWIFT_LM_MIN_REVISION="8f6d6bd7254d5e82cf5da79d85640285fab8609f"
+MLX_SWIFT_NESTED_MLX_REVISION="67f7d7be3a1c26dba0aa2355ec527bf6ed75e854"
+MLX_SWIFT_NESTED_MLX_C_REVISION="6f96a49d63441b916da7f5f464872e26c2fa3850"
 PROJECT_FILE="Pines.xcodeproj/project.pbxproj"
 
 OLD_MLX_SWIFT_REVISIONS=(
+  "cd634260267dcd8e691bcb2ef9088c2050ca1f99"
   "36e579115ae9c9d254f93b2be646efa37fccfb34"
   "171c2c035a16a1ecbbae4bae95e23240044da5db"
   "08be729119bf830c321b2df372542c4cf60e2ab8"
   "38394a315e2503a50814968b691e6f24214b197d"
 )
 OLD_MLX_SWIFT_LM_REVISIONS=(
+  "4faaaa5968c23c324b4a267b2af050767a4fcdd1"
   "76c5db10de2f974dd148ab17c3b7cfa9b8264ad0"
   "aa6d184d009c789a06a8eb51c4ca6c93b473204e"
   "05b75f3f11952031c71d804eddceed8c8abbbcb7"
@@ -94,7 +97,7 @@ verify_not_below_minimum() {
   rm -rf "$tmp_dir"
 }
 
-verify_nested_mlx_revision() {
+verify_nested_mlx_revisions() {
   local revision="$1"
   local tmp_dir
   tmp_dir="$(mktemp -d)"
@@ -110,6 +113,15 @@ verify_nested_mlx_revision() {
   )"
   if [[ "$nested_revision" != "$MLX_SWIFT_NESTED_MLX_REVISION" ]]; then
     fail "mlx-swift revision $revision embeds mlx $nested_revision, expected $MLX_SWIFT_NESTED_MLX_REVISION."
+  fi
+
+  local nested_mlx_c_revision
+  nested_mlx_c_revision="$(
+    git -C "$tmp_dir" ls-tree FETCH_HEAD:Source/Cmlx mlx-c |
+      awk '$2 == "commit" && $4 == "mlx-c" { print $3 }'
+  )"
+  if [[ "$nested_mlx_c_revision" != "$MLX_SWIFT_NESTED_MLX_C_REVISION" ]]; then
+    fail "mlx-swift revision $revision embeds mlx-c $nested_mlx_c_revision, expected $MLX_SWIFT_NESTED_MLX_C_REVISION."
   fi
   rm -rf "$tmp_dir"
 }
@@ -144,6 +156,6 @@ done
 
 verify_not_below_minimum "mlx-swift" "$MLX_SWIFT_REPO" "$project_mlx_swift_revision" "$MLX_SWIFT_MIN_REVISION"
 verify_not_below_minimum "mlx-swift-lm" "$MLX_SWIFT_LM_REPO" "$project_mlx_swift_lm_revision" "$MLX_SWIFT_LM_MIN_REVISION"
-verify_nested_mlx_revision "$project_mlx_swift_revision"
+verify_nested_mlx_revisions "$project_mlx_swift_revision"
 
 echo "MLX fork package pins are aligned and at or above the known-good minimum revisions."

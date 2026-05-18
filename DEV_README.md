@@ -111,9 +111,10 @@ TurboQuant is the requested default local KV-cache strategy. Pines requests the 
 
 The iOS app links maintained MLX forks through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `cd634260267dcd8e691bcb2ef9088c2050ca1f99`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `4faaaa5968c23c324b4a267b2af050767a4fcdd1`
-- Nested `mlx` inside `MLXSwift`: `f3bf91eb481c20e6357b7330e0d1f48514817400`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `7ff42964f0e3bdb700c071f66faa865bde6abfae`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `8f6d6bd7254d5e82cf5da79d85640285fab8609f`
+- Nested `mlx` inside `MLXSwift`: `67f7d7be3a1c26dba0aa2355ec527bf6ed75e854`
+- Nested `mlx-c` inside `MLXSwift`: `6f96a49d63441b916da7f5f464872e26c2fa3850`
 
 These pins are intentional because the app consumes additive TurboQuant and compatibility APIs that are not assumed to exist in upstream package releases yet.
 
