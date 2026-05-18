@@ -13,7 +13,7 @@ packages:
     revision: 7ff42964f0e3bdb700c071f66faa865bde6abfae
   MLXSwiftLM:
     url: https://github.com/RNT56/mlx-swift-lm
-    revision: 8f6d6bd7254d5e82cf5da79d85640285fab8609f
+    revision: 83d65facc61864782feebb6794938fc8da2a6a30
   SwiftTransformers:
     url: https://github.com/huggingface/swift-transformers
     from: 1.3.0
