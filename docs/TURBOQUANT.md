@@ -10,8 +10,8 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - iOS memory warnings stop the active local run and unload transient MLX containers through the runtime bridge.
 - Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
-  - `RNT56/mlx-swift`: `08be729119bf830c321b2df372542c4cf60e2ab8`
-  - `RNT56/mlx-swift-lm`: `05b75f3f11952031c71d804eddceed8c8abbbcb7`
+  - `RNT56/mlx-swift`: `cd634260267dcd8e691bcb2ef9088c2050ca1f99`
+  - `RNT56/mlx-swift-lm`: `4faaaa5968c23c324b4a267b2af050767a4fcdd1`
   - Nested `mlx` inside `RNT56/mlx-swift`: `f3bf91eb481c20e6357b7330e0d1f48514817400`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.
 - `mlx-swift-lm` exposes `KVCacheStrategy.turboQuant`, `TurboQuantKVCache`, a raw-free physical-slot `RotatingTurboQuantKVCache` for supported `.metalPolarQJL` `maxKVSize` paths, prompt-cache serialization hooks, `TurboQuantCompressedKVCacheProtocol`, and `GenerateParameters` fields for cache strategy, preset, requested backend selection, device-adaptive optimization policy, and compressed-attention diagnostics.
