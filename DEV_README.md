@@ -215,7 +215,7 @@ Current app-level limits and defaults:
 The iOS app links exact maintained MLX fork revisions through `project.yml` and the generated Xcode project:
 
 - `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `7ff42964f0e3bdb700c071f66faa865bde6abfae`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `8f6d6bd7254d5e82cf5da79d85640285fab8609f`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `4c97506a60d790ec6a514fd453f42186a7f5c9c9`
 - Nested `mlx` inside `MLXSwift`: `67f7d7be3a1c26dba0aa2355ec527bf6ed75e854`
 - Nested `mlx-c` inside `MLXSwift`: `6f96a49d63441b916da7f5f464872e26c2fa3850`
 
