@@ -8,11 +8,12 @@ This inventory was checked against `project.yml`, `Package.swift`, dependency ma
 
 | Package | Source | Version or revision | Products used | License | Notice |
 | --- | --- | --- | --- | --- | --- |
-| MLXSwift | <https://github.com/RNT56/mlx-swift> | `7ff42964f0e3bdb700c071f66faa865bde6abfae` | `MLX`, `MLXNN` | MIT | Copyright (c) 2023 ml-explore |
-| MLXSwiftLM | <https://github.com/RNT56/mlx-swift-lm> | `4c97506a60d790ec6a514fd453f42186a7f5c9c9` | `MLXLLM`, `MLXVLM`, `MLXEmbedders`, `MLXLMCommon` | MIT | Copyright (c) 2024 ml-explore |
+| MLXSwift | <https://github.com/RNT56/mlx-swift> | `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77` | `MLX`, `MLXNN` | MIT | Copyright (c) 2023 ml-explore |
+| MLXSwiftLM | <https://github.com/RNT56/mlx-swift-lm> | `3fb0a48df5688615e6f948e0cffc93acf1266d86` | `MLXLLM`, `MLXVLM`, `MLXEmbedders`, `MLXLMCommon` | MIT | Copyright (c) 2024 ml-explore |
 | SwiftHuggingFace | <https://github.com/huggingface/swift-huggingface.git> | `0.9.0`, with `Xet` trait enabled through `PinesHubXetSupport` | `HuggingFace` | Apache-2.0 | See Apache-2.0 text below. |
 | SwiftTransformers | <https://github.com/huggingface/swift-transformers> | `1.3.2` | `Tokenizers` | Apache-2.0 | See Apache-2.0 text below. |
 | GRDB | <https://github.com/groue/GRDB.swift.git> | `7.10.0` | `GRDB` | MIT | Copyright (C) 2015-2025 Gwendal Roué |
+| SQLCipher | <https://github.com/sqlcipher/SQLCipher.swift.git> | `4.16.0` | `SQLCipher` | BSD-style | Copyright (c) 2025 Zetetic LLC |
 | Swift Markdown | <https://github.com/swiftlang/swift-markdown.git> | `0.8.0` | `Markdown` | Apache-2.0 | Includes Swift Markdown `NOTICE.txt` below. |
 | HighlightSwift | <https://github.com/appstefan/highlightswift.git> | `1.1.0` | `HighlightSwift` | MIT | Copyright (c) 2023 Stefan Britton |
 
@@ -80,6 +81,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Swift CMark / cmark-gfm: BSD-2-Clause.
 - Highlight.js: BSD-3-Clause. Copyright (c) 2006, Ivan Sagalaev.
+- SQLCipher: BSD-style. Copyright (c) 2025 Zetetic LLC.
 
 ### BSD-2-Clause License
 

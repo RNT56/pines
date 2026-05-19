@@ -42,7 +42,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift",
       "state" : {
-        "revision" : "7ff42964f0e3bdb700c071f66faa865bde6abfae"
+        "revision" : "e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77"
       }
     },
     {
@@ -50,7 +50,16 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift-lm",
       "state" : {
-        "revision" : "4c97506a60d790ec6a514fd453f42186a7f5c9c9"
+        "revision" : "3fb0a48df5688615e6f948e0cffc93acf1266d86"
+      }
+    },
+    {
+      "identity" : "sqlcipher.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sqlcipher/SQLCipher.swift.git",
+      "state" : {
+        "revision" : "07bf6bc2191a063d6f1e7c3b5f276a3fadfe36b7",
+        "version" : "4.16.0"
       }
     },
     {

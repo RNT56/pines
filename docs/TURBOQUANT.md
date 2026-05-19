@@ -10,10 +10,10 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - iOS memory warnings stop the active local run and unload transient MLX containers through the runtime bridge.
 - Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
-  - `RNT56/mlx-swift`: `7ff42964f0e3bdb700c071f66faa865bde6abfae`
-  - `RNT56/mlx-swift-lm`: `4c97506a60d790ec6a514fd453f42186a7f5c9c9`
-  - Nested `mlx` inside `RNT56/mlx-swift`: `67f7d7be3a1c26dba0aa2355ec527bf6ed75e854`
-  - Nested `mlx-c` inside `RNT56/mlx-swift`: `6f96a49d63441b916da7f5f464872e26c2fa3850`
+  - `RNT56/mlx-swift`: `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77`
+  - `RNT56/mlx-swift-lm`: `3fb0a48df5688615e6f948e0cffc93acf1266d86`
+  - Nested `mlx` inside `RNT56/mlx-swift`: `28fcad8a5dfcf465202c328a26393ee517794e0f`
+  - Nested `mlx-c` inside `RNT56/mlx-swift`: `7eb3063affcdea9659bbf57aef66b666dcfd369c`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.
 - `mlx-swift-lm` exposes `KVCacheStrategy.turboQuant`, `TurboQuantKVCache`, a raw-free physical-slot `RotatingTurboQuantKVCache` for supported `.metalPolarQJL` `maxKVSize` paths, prompt-cache serialization hooks, `TurboQuantCompressedKVCacheProtocol`, the bundled `TurboQuantProfileRegistry`, and `GenerateParameters` fields for cache strategy, preset, requested backend selection, value bits, device-adaptive optimization policy, and compressed-attention diagnostics.
 - The app-level runtime smoke tests link MLX/MLXLMCommon, assert those fixed pins are present, validate high-bit TurboQuant seed propagation, and run a tiny Metal codec round trip when the executing device exposes the TurboQuant Metal codec.
