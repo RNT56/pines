@@ -4,7 +4,7 @@ set -euo pipefail
 MLX_SWIFT_REPO="${MLX_SWIFT_REPO:-https://github.com/RNT56/mlx-swift}"
 MLX_SWIFT_LM_REPO="${MLX_SWIFT_LM_REPO:-https://github.com/RNT56/mlx-swift-lm}"
 MLX_SWIFT_MIN_REVISION="e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77"
-MLX_SWIFT_LM_MIN_REVISION="3fb0a48df5688615e6f948e0cffc93acf1266d86"
+MLX_SWIFT_LM_MIN_REVISION="9700d15dfaca8e0cbbea5e0b62ef22a92d057c99"
 MLX_SWIFT_NESTED_MLX_REVISION="28fcad8a5dfcf465202c328a26393ee517794e0f"
 MLX_SWIFT_NESTED_MLX_C_REVISION="7eb3063affcdea9659bbf57aef66b666dcfd369c"
 PROJECT_FILE="Pines.xcodeproj/project.pbxproj"
@@ -26,6 +26,7 @@ OLD_MLX_SWIFT_LM_REVISIONS=(
   "05b75f3f11952031c71d804eddceed8c8abbbcb7"
   "4dc1058c736e01173a51ac0e52520ff1aa196e50"
   "c8bcdf0f1f90e7f2c02c204bda7c5395a40a8ddb"
+  "3fb0a48df5688615e6f948e0cffc93acf1266d86"
 )
 
 fail() {
