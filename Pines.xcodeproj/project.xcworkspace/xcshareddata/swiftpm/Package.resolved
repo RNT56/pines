@@ -50,7 +50,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift-lm",
       "state" : {
-        "revision" : "7227cdbe1b034d4a352baf870edcc566411e1819"
+        "revision" : "c54390f1dfe94f139a35951722817ac44f13b85e"
       }
     },
     {
