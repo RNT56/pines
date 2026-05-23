@@ -149,6 +149,19 @@ targets:
         product: MLX
       - package: MLXSwiftLM
         product: MLXLMCommon
+  PinesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PinesUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.schtack.pines.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: Pines
 schemes:
   Pines:
     build:
@@ -156,6 +169,7 @@ schemes:
         Pines: [test, run, profile, analyze, archive]
         PinesWatch: [test, run, profile, analyze, archive]
         PinesTests: [test]
+        PinesUITests: [test]
     run:
       config: Debug
     test:
@@ -163,6 +177,7 @@ schemes:
       gatherCoverageData: true
       targets:
         - PinesTests
+        - PinesUITests
   PinesWatch:
     build:
       targets:
