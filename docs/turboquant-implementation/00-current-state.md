@@ -20,9 +20,9 @@ Related Pines repo:
 
 | Repo | Branch | Observed HEAD | Dirty state |
 | --- | --- | --- | --- |
-| `pines` | `codex/local-runtime-hardening` | `78b210f5389e17479ecab2d2a0fbf161f5447b04` | modified files existed before/during this doc pass; latest observed external modifications are `Pines/App/PinesRootView.swift` and `docs/TURBOQUANT.md` |
-| `mlx-swift` | `codex/turboquant-core-completion` | `4b43f6db3aef95f20381e0fecc0ede683bb2df65` | nested `Source/Cmlx/mlx`, `Source/Cmlx/mlx-c` modified before this doc pass |
-| `mlx-swift-lm` | `codex/turboquant-completion-hardening` | `eac19f26491ac5fbdb454b8243e4a1a43ca05f2d` | clean before this doc pass |
+| `pines` | `codex/local-runtime-hardening` | `3c21a2d2ae9d2062881990f9529a916bbfa85571` | unrelated artifact workspace files are modified locally and were not included in this pin promotion |
+| `mlx-swift` | `codex/turboquant-core-completion` | `9a39bacf088b2006b5f8dd03d03d20e9ac30a45d` | nested `Source/Cmlx/mlx`, `Source/Cmlx/mlx-c` modified before this doc pass |
+| `mlx-swift-lm` | `codex/turboquant-completion-hardening` | `068a3c6c4e56731f24e2032c8c049062d4aaaf8c` | clean before this doc pass |
 
 ## Observed Pines pins
 
@@ -30,17 +30,17 @@ Related Pines repo:
 
 | Package | Revision |
 | --- | --- |
-| `MLXSwift` | `4b43f6db3aef95f20381e0fecc0ede683bb2df65` |
-| `MLXSwiftLM` | `eac19f26491ac5fbdb454b8243e4a1a43ca05f2d` |
+| `MLXSwift` | `9a39bacf088b2006b5f8dd03d03d20e9ac30a45d` |
+| `MLXSwiftLM` | `068a3c6c4e56731f24e2032c8c049062d4aaaf8c` |
 
-At the start of the doc pass, `pines/docs/TURBOQUANT.md` listed a different current-pin pair:
+`pines/docs/TURBOQUANT.md` now lists the same current-pin pair:
 
 | Package | Revision listed in `docs/TURBOQUANT.md` |
 | --- | --- |
-| `MLXSwift` | `ddd0b5ec2cc436ed414a4a8dc035350359eefb83` |
-| `MLXSwiftLM` | `cb62ab293b6e56f8862258e50b191b8c3c352b6a` |
+| `MLXSwift` | `9a39bacf088b2006b5f8dd03d03d20e9ac30a45d` |
+| `MLXSwiftLM` | `068a3c6c4e56731f24e2032c8c049062d4aaaf8c` |
 
-This mismatch was a release-train reconciliation item for the Pines compatibility branch. Keep `docs/TURBOQUANT.md`, `project.yml`, and the generated Xcode project synchronized whenever the compatibility pair changes. The dirty `docs/TURBOQUANT.md` change was present outside this documentation packet and should be reviewed separately before pin promotion.
+Keeping `docs/TURBOQUANT.md`, `project.yml`, and the generated Xcode project synchronized is part of the release-train gate whenever the compatibility pair changes.
 
 ## Observed LM attention safety state
 
