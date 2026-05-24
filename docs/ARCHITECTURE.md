@@ -97,14 +97,14 @@ Normal chat, VLM prompts, embeddings, vault retrieval, and history are local-fir
 
 The router must never silently fall back to cloud. If local capability is missing, the UI should show a consent/configuration path. When local vault or MCP resource context would be included in a cloud request, the app asks for per-turn approval and can continue without that context.
 
-`DeviceRuntimeMonitor` adapts local runtime defaults from physical memory, available process memory, and thermal state. Compact 6 GB devices use lower prefill, embedding batch, and vector scan limits; iOS memory warnings stop the active run and unload transient MLX containers.
+`DeviceRuntimeMonitor` adapts local runtime defaults from physical memory, available process memory, and thermal state. Compact 6 GB devices use lower prefill, embedding batch, vector scan, and pressure-aware completion limits. iOS memory warnings soft-recover during active generation while emergency headroom remains; otherwise they stop the active run and unload transient MLX containers.
 
 Vault retrieval stores both FP16 embeddings and compressed TurboQuant vector codes. Search first uses the compressed code path, filters by embedding model where possible, reranks with FP16 cosine, and falls back to SQLite FTS when embeddings are missing.
 
 The app links MLX through exact fork pins in `project.yml`:
 
-- `https://github.com/RNT56/mlx-swift` at `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77`
-- `https://github.com/RNT56/mlx-swift-lm` at `9bc0c9daff4b3c2103264148e3f963386732d447`
+- `https://github.com/RNT56/mlx-swift` at `271597f767f37ce32c1ee07b94af06c14bf25761`
+- `https://github.com/RNT56/mlx-swift-lm` at `fdadfc9c9933b5701e11ab1d1b97557c67420493`
 - Nested `mlx` inside `RNT56/mlx-swift` at `28fcad8a5dfcf465202c328a26393ee517794e0f`
 - Nested `mlx-c` inside `RNT56/mlx-swift` at `7eb3063affcdea9659bbf57aef66b666dcfd369c`
 

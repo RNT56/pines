@@ -1,6 +1,6 @@
 # Pines iOS MLX Model Notes
 
-Checked on 2026-05-23 against the Pines codebase, the pinned Schtack/RNT56 MLX forks, and current Hugging Face Hub metadata.
+Checked on 2026-05-24 against the Pines codebase, the pinned Schtack/RNT56 MLX forks, and current Hugging Face Hub metadata.
 
 This document is intentionally conservative. A Hugging Face model being tagged `mlx` is not enough for Pines. The local iOS runtime needs:
 
@@ -12,8 +12,8 @@ This document is intentionally conservative. A Hugging Face model being tagged `
 
 Pinned runtime:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `9bc0c9daff4b3c2103264148e3f963386732d447`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `271597f767f37ce32c1ee07b94af06c14bf25761`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `fdadfc9c9933b5701e11ab1d1b97557c67420493`
 
 Pines status terms:
 
@@ -97,4 +97,4 @@ These are the specific instruction/chat-tuned models from the research pass. Pre
 - Qwen3 4B 4-bit: https://huggingface.co/mlx-community/Qwen3-4B-4bit
 - Qwen3 Embedding 0.6B 4-bit DWQ: https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ
 - Qwen2.5 VL 3B Instruct 4-bit: https://huggingface.co/mlx-community/Qwen2.5-VL-3B-Instruct-4bit
-- Pinned MLX Swift LM compatibility docs: https://github.com/RNT56/mlx-swift-lm/blob/9bc0c9daff4b3c2103264148e3f963386732d447/Libraries/MLXLMCommon/Documentation.docc/model-compatibility.md
+- Pinned MLX Swift LM compatibility docs: https://github.com/RNT56/mlx-swift-lm/blob/fdadfc9c9933b5701e11ab1d1b97557c67420493/Libraries/MLXLMCommon/Documentation.docc/model-compatibility.md

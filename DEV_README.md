@@ -192,9 +192,9 @@ Device profile defaults from `DeviceProfile`:
 Downshift rules:
 
 - Serious/critical thermal state or Low Power Mode caps context and small-model context at `4,096`, prefill at `256`, embedding batch at `4`, vector scan at `1,024`, disables vision defaults, and uses conservative TurboQuant policy.
-- Available memory below `750 MB` applies the same caps and prefers memory.
+- Available memory below `2 GB` enters low-memory constrained mode; below `900 MB` local generation is rejected before start. Constrained local generation uses the smaller context/prefill caps and also clamps completion tokens from measured generation-start headroom (`32` tokens below `2 GB`, `16` below `1.2 GB`).
 - A19 Pro thin devices downshift under fair thermal state to at most `16,384` context and `512` prefill.
-- iOS memory warnings must stop the active local run and unload transient MLX containers.
+- iOS memory warnings soft-recover a bounded number of times during active generation while emergency headroom remains; otherwise they stop the active run and unload transient MLX containers.
 
 Runtime development rules:
 
@@ -222,8 +222,8 @@ Current app-level limits and defaults:
 
 The iOS app links exact maintained MLX fork revisions through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `c54390f1dfe94f139a35951722817ac44f13b85e`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `271597f767f37ce32c1ee07b94af06c14bf25761`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `fdadfc9c9933b5701e11ab1d1b97557c67420493`
 - Nested `mlx` inside `MLXSwift`: `28fcad8a5dfcf465202c328a26393ee517794e0f`
 - Nested `mlx-c` inside `MLXSwift`: `7eb3063affcdea9659bbf57aef66b666dcfd369c`
 
