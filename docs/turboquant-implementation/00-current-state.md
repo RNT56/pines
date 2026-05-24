@@ -21,8 +21,8 @@ Related Pines repo:
 | Repo | Branch | Observed HEAD | Dirty state |
 | --- | --- | --- | --- |
 | `pines` | `codex/local-runtime-hardening` | `3c21a2d2ae9d2062881990f9529a916bbfa85571` | unrelated artifact workspace files are modified locally and were not included in this pin promotion |
-| `mlx-swift` | `codex/turboquant-core-completion` | `9a39bacf088b2006b5f8dd03d03d20e9ac30a45d` | nested `Source/Cmlx/mlx`, `Source/Cmlx/mlx-c` modified before this doc pass |
-| `mlx-swift-lm` | `codex/turboquant-completion-hardening` | `068a3c6c4e56731f24e2032c8c049062d4aaaf8c` | clean before this doc pass |
+| `mlx-swift` | `codex/turboquant-core-completion` | `2064810c5b9b11b5dfdaf1a94ebff940d18fa649` | nested `Source/Cmlx/mlx`, `Source/Cmlx/mlx-c` modified before this doc pass |
+| `mlx-swift-lm` | `codex/turboquant-completion-hardening` | `02d671a82dbe8d6591ace67f46705b7aa77209eb` | clean before this doc pass |
 
 ## Observed Pines pins
 
@@ -30,15 +30,15 @@ Related Pines repo:
 
 | Package | Revision |
 | --- | --- |
-| `MLXSwift` | `9a39bacf088b2006b5f8dd03d03d20e9ac30a45d` |
-| `MLXSwiftLM` | `068a3c6c4e56731f24e2032c8c049062d4aaaf8c` |
+| `MLXSwift` | `2064810c5b9b11b5dfdaf1a94ebff940d18fa649` |
+| `MLXSwiftLM` | `02d671a82dbe8d6591ace67f46705b7aa77209eb` |
 
 `pines/docs/TURBOQUANT.md` now lists the same current-pin pair:
 
 | Package | Revision listed in `docs/TURBOQUANT.md` |
 | --- | --- |
-| `MLXSwift` | `9a39bacf088b2006b5f8dd03d03d20e9ac30a45d` |
-| `MLXSwiftLM` | `068a3c6c4e56731f24e2032c8c049062d4aaaf8c` |
+| `MLXSwift` | `2064810c5b9b11b5dfdaf1a94ebff940d18fa649` |
+| `MLXSwiftLM` | `02d671a82dbe8d6591ace67f46705b7aa77209eb` |
 
 Keeping `docs/TURBOQUANT.md`, `project.yml`, and the generated Xcode project synchronized is part of the release-train gate whenever the compatibility pair changes.
 
