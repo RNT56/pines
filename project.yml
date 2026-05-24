@@ -10,10 +10,10 @@ packages:
     path: .
   MLXSwift:
     url: https://github.com/RNT56/mlx-swift
-    revision: abbfcfde06283b71e1ea032906a9f2cdadda1e2d
+    revision: ddd0b5ec2cc436ed414a4a8dc035350359eefb83
   MLXSwiftLM:
     url: https://github.com/RNT56/mlx-swift-lm
-    revision: ea904527bd523a5a528c3eac9c1c45c115c2107c
+    revision: f1647c39e1dd64b2d646fe4c942e87fc06ce301b
   SwiftTransformers:
     url: https://github.com/huggingface/swift-transformers
     from: 1.3.0

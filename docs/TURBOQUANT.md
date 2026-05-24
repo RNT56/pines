@@ -11,10 +11,10 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - iOS memory warnings soft-recover through the runtime bridge while active generation still has emergency headroom; otherwise they stop the active local run and unload transient MLX containers.
 - Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
-  - `RNT56/mlx-swift`: `abbfcfde06283b71e1ea032906a9f2cdadda1e2d`
-  - `RNT56/mlx-swift-lm`: `ea904527bd523a5a528c3eac9c1c45c115c2107c`
-  - Nested `mlx` inside `RNT56/mlx-swift`: `28fcad8a5dfcf465202c328a26393ee517794e0f`
-  - Nested `mlx-c` inside `RNT56/mlx-swift`: `7eb3063affcdea9659bbf57aef66b666dcfd369c`
+  - `RNT56/mlx-swift`: `ddd0b5ec2cc436ed414a4a8dc035350359eefb83`
+  - `RNT56/mlx-swift-lm`: `f1647c39e1dd64b2d646fe4c942e87fc06ce301b`
+  - Nested `mlx` inside `RNT56/mlx-swift`: `871d270f518ee96229bfdae31ff7bafa1274bd2c`
+  - Nested `mlx-c` inside `RNT56/mlx-swift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path for admitted 64/80/96/112/128/192/240/256 head dimensions, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.
 - `mlx-swift-lm` exposes `KVCacheStrategy.turboQuant`, `TurboQuantKVCache`, a raw-free physical-slot `RotatingTurboQuantKVCache` for supported `.metalPolarQJL` `maxKVSize` paths, a shared packed quantized-attention fallback before raw decode, prepared-prefix generation, prompt-cache serialization hooks, `TurboQuantCompressedKVCacheProtocol`, the bundled `TurboQuantProfileRegistry`, and `GenerateParameters` fields for cache strategy, preset, requested backend selection, value bits, device-adaptive optimization policy, model metadata, KV head dimensions, and compressed-attention diagnostics.
 - Pines keeps a local prompt KV cache for text-only MLX turns. Cache entries are keyed by model/runtime/tokenizer and quantization shape, reused only on token-prefix match, trimmed after successful generation, and evicted before model unload under memory pressure or thermal downshift.

@@ -12,8 +12,8 @@ This document is intentionally conservative. A Hugging Face model being tagged `
 
 Pinned runtime:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `abbfcfde06283b71e1ea032906a9f2cdadda1e2d`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `ea904527bd523a5a528c3eac9c1c45c115c2107c`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `ddd0b5ec2cc436ed414a4a8dc035350359eefb83`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `f1647c39e1dd64b2d646fe4c942e87fc06ce301b`
 
 Pines status terms:
 
@@ -97,4 +97,4 @@ These are the specific instruction/chat-tuned models from the research pass. Pre
 - Qwen3 4B 4-bit: https://huggingface.co/mlx-community/Qwen3-4B-4bit
 - Qwen3 Embedding 0.6B 4-bit DWQ: https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ
 - Qwen2.5 VL 3B Instruct 4-bit: https://huggingface.co/mlx-community/Qwen2.5-VL-3B-Instruct-4bit
-- Pinned MLX Swift LM compatibility docs: https://github.com/RNT56/mlx-swift-lm/blob/ea904527bd523a5a528c3eac9c1c45c115c2107c/Libraries/MLXLMCommon/Documentation.docc/model-compatibility.md
+- Pinned MLX Swift LM compatibility docs: https://github.com/RNT56/mlx-swift-lm/blob/f1647c39e1dd64b2d646fe4c942e87fc06ce301b/Libraries/MLXLMCommon/Documentation.docc/model-compatibility.md
