@@ -103,8 +103,8 @@ Vault retrieval stores both FP16 embeddings and compressed TurboQuant vector cod
 
 The app links MLX through exact fork pins in `project.yml`:
 
-- `https://github.com/RNT56/mlx-swift` at `271597f767f37ce32c1ee07b94af06c14bf25761`
-- `https://github.com/RNT56/mlx-swift-lm` at `fdadfc9c9933b5701e11ab1d1b97557c67420493`
+- `https://github.com/RNT56/mlx-swift` at `283ad5b433eca299c802d18265d5086400fbc1fb`
+- `https://github.com/RNT56/mlx-swift-lm` at `abd16d92af3546bf316fd10b534cda8203fbd81f`
 - Nested `mlx` inside `RNT56/mlx-swift` at `28fcad8a5dfcf465202c328a26393ee517794e0f`
 - Nested `mlx-c` inside `RNT56/mlx-swift` at `7eb3063affcdea9659bbf57aef66b666dcfd369c`
 
