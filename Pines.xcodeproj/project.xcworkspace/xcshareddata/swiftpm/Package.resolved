@@ -1,5 +1,5 @@
 {
-  "originHash" : "a1d0a830e8467f3c5caa9fb43bc2688a5534bf27db8087408335ec3c4d769919",
+  "originHash" : "25dd185db0df72ff00ffa69ed1bde947fffb93d8364720bdfd504b8007d37d14",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -42,7 +42,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift",
       "state" : {
-        "revision" : "e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77"
+        "revision" : "c13bf4998f49a8b1772fbed79d94127e06610aae"
       }
     },
     {
@@ -50,7 +50,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift-lm",
       "state" : {
-        "revision" : "9700d15dfaca8e0cbbea5e0b62ef22a92d057c99"
+        "revision" : "dccd34bb96853069a3599ea7ffc9241575566a0e"
       }
     },
     {

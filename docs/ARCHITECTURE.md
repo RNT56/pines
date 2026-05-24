@@ -97,16 +97,16 @@ Normal chat, VLM prompts, embeddings, vault retrieval, and history are local-fir
 
 The router must never silently fall back to cloud. If local capability is missing, the UI should show a consent/configuration path. When local vault or MCP resource context would be included in a cloud request, the app asks for per-turn approval and can continue without that context.
 
-`DeviceRuntimeMonitor` adapts local runtime defaults from physical memory, available process memory, and thermal state. Compact 6 GB devices use lower prefill, embedding batch, and vector scan limits; iOS memory warnings stop the active run and unload transient MLX containers.
+`DeviceRuntimeMonitor` adapts local runtime defaults from physical memory, available process memory, and thermal state. Compact 6 GB devices use lower prefill, embedding batch, vector scan, and pressure-aware completion limits. iOS memory warnings soft-recover during active generation while emergency headroom remains; otherwise they stop the active run and unload transient MLX containers.
 
 Vault retrieval stores both FP16 embeddings and compressed TurboQuant vector codes. Search first uses the compressed code path, filters by embedding model where possible, reranks with FP16 cosine, and falls back to SQLite FTS when embeddings are missing.
 
 The app links MLX through exact fork pins in `project.yml`:
 
-- `https://github.com/RNT56/mlx-swift` at `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77`
-- `https://github.com/RNT56/mlx-swift-lm` at `9700d15dfaca8e0cbbea5e0b62ef22a92d057c99`
-- Nested `mlx` inside `RNT56/mlx-swift` at `28fcad8a5dfcf465202c328a26393ee517794e0f`
-- Nested `mlx-c` inside `RNT56/mlx-swift` at `7eb3063affcdea9659bbf57aef66b666dcfd369c`
+- `https://github.com/RNT56/mlx-swift` at `2064810c5b9b11b5dfdaf1a94ebff940d18fa649`
+- `https://github.com/RNT56/mlx-swift-lm` at `02d671a82dbe8d6591ace67f46705b7aa77209eb`
+- Nested `mlx` inside `RNT56/mlx-swift` at `871d270f518ee96229bfdae31ff7bafa1274bd2c`
+- Nested `mlx-c` inside `RNT56/mlx-swift` at `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 
 Compatibility implementations for model families not yet present in linked MLX packages are split into `MLXCompatibleModels+Llama4.swift` and `MLXCompatibleModels+DeepseekV4.swift`.
 

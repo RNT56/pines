@@ -192,9 +192,9 @@ Device profile defaults from `DeviceProfile`:
 Downshift rules:
 
 - Serious/critical thermal state or Low Power Mode caps context and small-model context at `4,096`, prefill at `256`, embedding batch at `4`, vector scan at `1,024`, disables vision defaults, and uses conservative TurboQuant policy.
-- Available memory below `750 MB` applies the same caps and prefers memory.
+- Available memory below `2 GB` enters low-memory constrained mode; below `900 MB` local generation is rejected before start. Constrained local generation uses the smaller context/prefill caps and also clamps completion tokens from measured generation-start headroom (`32` tokens below `2 GB`, `16` below `1.2 GB`).
 - A19 Pro thin devices downshift under fair thermal state to at most `16,384` context and `512` prefill.
-- iOS memory warnings must stop the active local run and unload transient MLX containers.
+- iOS memory warnings soft-recover a bounded number of times during active generation while emergency headroom remains; otherwise they stop the active run and unload transient MLX containers.
 
 Runtime development rules:
 
@@ -222,10 +222,10 @@ Current app-level limits and defaults:
 
 The iOS app links exact maintained MLX fork revisions through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `9700d15dfaca8e0cbbea5e0b62ef22a92d057c99`
-- Nested `mlx` inside `MLXSwift`: `28fcad8a5dfcf465202c328a26393ee517794e0f`
-- Nested `mlx-c` inside `MLXSwift`: `7eb3063affcdea9659bbf57aef66b666dcfd369c`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `2064810c5b9b11b5dfdaf1a94ebff940d18fa649`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `02d671a82dbe8d6591ace67f46705b7aa77209eb`
+- Nested `mlx` inside `MLXSwift`: `871d270f518ee96229bfdae31ff7bafa1274bd2c`
+- Nested `mlx-c` inside `MLXSwift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 
 These pins are intentional because Pines consumes additive TurboQuant and compatibility APIs not assumed to exist in upstream package releases yet.
 

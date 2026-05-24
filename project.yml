@@ -10,10 +10,10 @@ packages:
     path: .
   MLXSwift:
     url: https://github.com/RNT56/mlx-swift
-    revision: e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77
+    revision: c13bf4998f49a8b1772fbed79d94127e06610aae
   MLXSwiftLM:
     url: https://github.com/RNT56/mlx-swift-lm
-    revision: 9700d15dfaca8e0cbbea5e0b62ef22a92d057c99
+    revision: dccd34bb96853069a3599ea7ffc9241575566a0e
   SwiftTransformers:
     url: https://github.com/huggingface/swift-transformers
     from: 1.3.0
@@ -149,6 +149,19 @@ targets:
         product: MLX
       - package: MLXSwiftLM
         product: MLXLMCommon
+  PinesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PinesUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.schtack.pines.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: Pines
 schemes:
   Pines:
     build:
@@ -156,6 +169,7 @@ schemes:
         Pines: [test, run, profile, analyze, archive]
         PinesWatch: [test, run, profile, analyze, archive]
         PinesTests: [test]
+        PinesUITests: [test]
     run:
       config: Debug
     test:
@@ -163,6 +177,7 @@ schemes:
       gatherCoverageData: true
       targets:
         - PinesTests
+        - PinesUITests
   PinesWatch:
     build:
       targets:
