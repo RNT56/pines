@@ -11,8 +11,8 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - iOS memory warnings soft-recover through the runtime bridge while active generation still has emergency headroom; otherwise they stop the active local run and unload transient MLX containers.
 - Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
-  - `RNT56/mlx-swift`: `ddd0b5ec2cc436ed414a4a8dc035350359eefb83`
-  - `RNT56/mlx-swift-lm`: `cb62ab293b6e56f8862258e50b191b8c3c352b6a`
+  - `RNT56/mlx-swift`: `4b43f6db3aef95f20381e0fecc0ede683bb2df65`
+  - `RNT56/mlx-swift-lm`: `eac19f26491ac5fbdb454b8243e4a1a43ca05f2d`
   - Nested `mlx` inside `RNT56/mlx-swift`: `871d270f518ee96229bfdae31ff7bafa1274bd2c`
   - Nested `mlx-c` inside `RNT56/mlx-swift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path for admitted 64/80/96/112/128/192/240/256 head dimensions, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.
@@ -44,6 +44,8 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - Current fork PRs:
   - `RNT56/mlx-swift#1`: TurboQuant packed tensor API, Polar/QJL reference backend contract, Metal codec and compressed-attention kernels, and deterministic quality gates.
   - `RNT56/mlx-swift-lm#1`: TurboQuant KV cache strategy, compressed attention routing, backend diagnostics, and Metal availability.
+  - `RNT56/mlx-swift#4`: TurboQuant capability routing, storage validation, compact unused bitsets, and conversion metadata.
+  - `RNT56/mlx-swift-lm#5`: TurboQuant generation admission hardening, rollback safety, and model cache routing.
 - Run `.github/workflows/mlx-upstream-sync.yml` monthly or manually to verify upstream reachability and Pine integration hooks.
 - Keep one upstream-facing PR for the additive TurboQuant API so Pine can eventually return to upstream package releases.
 
