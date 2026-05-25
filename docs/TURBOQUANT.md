@@ -5,7 +5,7 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 The current compatibility pair is green for local release gates. Pines can build, test, resolve the pinned MLX packages through Xcode, run simulator smoke tests, and enforce pin drift checks on:
 
 - `RNT56/mlx-swift`: `3f3cead9129bd6cf0f8bdf435236b39f96fb90ab`
-- `RNT56/mlx-swift-lm`: `ea61ea81692d95303bfa175968102ca7d60a98b2`
+- `RNT56/mlx-swift-lm`: `df42bb2f4591715a9be5b254e4adec826c1027c8`
 
 This does not promote any model/device/mode to `Verified` or `Certified`. Those labels still require imported real-device evidence for the exact model revision, tokenizer/profile/fallback hashes, device class, context length, quality gate, memory behavior, and active TurboQuant path.
 
@@ -23,7 +23,7 @@ The pinned pair makes Layout V5 the default TurboQuant attention layout for devi
 - Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
   - `RNT56/mlx-swift`: `3f3cead9129bd6cf0f8bdf435236b39f96fb90ab`
-  - `RNT56/mlx-swift-lm`: `ea61ea81692d95303bfa175968102ca7d60a98b2`
+  - `RNT56/mlx-swift-lm`: `df42bb2f4591715a9be5b254e4adec826c1027c8`
   - Nested `mlx` inside `RNT56/mlx-swift`: `1867d269a12fd7f317d255a00d5a23cd97a55424`
   - Nested `mlx-c` inside `RNT56/mlx-swift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path for admitted 64/80/96/112/128/192/240/256 head dimensions, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.

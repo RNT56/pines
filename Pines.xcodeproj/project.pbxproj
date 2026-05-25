@@ -1442,7 +1442,7 @@
 			repositoryURL = "https://github.com/RNT56/mlx-swift-lm";
 			requirement = {
 				kind = revision;
-				revision = ea61ea81692d95303bfa175968102ca7d60a98b2;
+				revision = df42bb2f4591715a9be5b254e4adec826c1027c8;
 			};
 		};
 		ED47E05C90C98D4D028DE9BB /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
