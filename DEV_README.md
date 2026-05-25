@@ -115,7 +115,7 @@ Provider lifecycle records are generic on purpose. OpenAI Files/vector stores, A
 
 ## Persistence And Sync
 
-The local store is GRDB/SQLite. Schema source of truth is `Sources/PinesCore/Persistence/DatabaseSchema.swift`; the current schema version is `12`.
+The local store is GRDB/SQLite. Schema source of truth is `Sources/PinesCore/Persistence/DatabaseSchema.swift`; the current schema version is `23`.
 
 When changing persistence:
 
@@ -128,7 +128,7 @@ When changing persistence:
 - Add indexes for list, sync, search, and vector-scan paths before the UI depends on them.
 - Update core tests or `PinesCoreTestRunner` for schema contract changes.
 
-CloudKit is optional and private-database scoped. Do not sync API keys, model binaries, prompt caches, generated embeddings/vector codes by default, transient browser/tool state, or local chat attachment files. Generated embeddings and compressed vector codes sync only when private iCloud sync and the separate embedding sync toggle are both enabled.
+CloudKit is optional and private-database scoped. Do not sync API keys, model binaries, prompt caches, TurboQuant KV snapshots, generated embeddings/vector codes by default, transient browser/tool state, or local chat attachment files. Generated embeddings and compressed vector codes sync only when private iCloud sync and the separate embedding sync toggle are both enabled.
 
 For local device builds, pass `DEVELOPMENT_TEAM` to `xcodebuild` or set it in an untracked local build configuration. Keep team IDs out of the generated project and `project.yml`.
 
@@ -177,6 +177,8 @@ Performance-sensitive work must respect iOS memory pressure, thermal state, Low 
 
 TurboQuant is the requested default local KV-cache strategy. Pines requests the `metalPolarQJL` backend by default, reports requested/active backend and attention path diagnostics, and falls back to MLX packed attention when required by device capability or shape.
 
+The production bridge performs request-scoped local admission before generation. It records the admitted context, memory zones, fallback contract, context assembly plan, RunDecision, calibration sample, and explicit no-cloud-fallback metadata. `compatibility-pair.json` may be green for the pinned runtime pair while model/device/mode compatibility remains unverified; product `Verified` and `Certified` labels require matching real-device evidence.
+
 Device profile defaults from `DeviceProfile`:
 
 | Profile | Max model bytes | Context | Small-model context | Prefill | Embedding batch | Vector scan | Vision |
@@ -222,12 +224,14 @@ Current app-level limits and defaults:
 
 The iOS app links exact maintained MLX fork revisions through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `2064810c5b9b11b5dfdaf1a94ebff940d18fa649`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `02d671a82dbe8d6591ace67f46705b7aa77209eb`
-- Nested `mlx` inside `MLXSwift`: `871d270f518ee96229bfdae31ff7bafa1274bd2c`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `13b0b9399df2d20ceda1695d248064b7964bb28d`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `68ab943300922ef86553100c2559881426bf8eee`
+- Nested `mlx` inside `MLXSwift`: `1867d269a12fd7f317d255a00d5a23cd97a55424`
 - Nested `mlx-c` inside `MLXSwift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 
 These pins are intentional because Pines consumes additive TurboQuant and compatibility APIs not assumed to exist in upstream package releases yet.
+
+The active TurboQuant compatibility pair is recorded in `docs/turboquant-implementation/compatibility-pair.json`. A `green` pair means the pinned runtime pair passed local release gates; it is not a substitute for real-device profile evidence.
 
 Use the helper to move pins:
 
@@ -235,7 +239,7 @@ Use the helper to move pins:
 tools/update-mlx-pins.sh
 ```
 
-CI checks that `project.yml` and `Pines.xcodeproj` agree, that pins are not below known-good minimums, that obsolete revisions are absent, and that nested `mlx`/`mlx-c` revisions match expectations. Do not edit Xcode DerivedData package checkouts.
+CI checks that `project.yml`, `Pines.xcodeproj`, the Xcode package lockfile, `docs/TURBOQUANT.md`, `compatibility-pair.json`, and `MLXRuntimeBridge.turboQuantCompatibilityPairID` agree; that pins are not below known-good minimums; that obsolete revisions are absent; and that nested `mlx`/`mlx-c` revisions match expectations. Do not edit Xcode DerivedData package checkouts.
 
 ## Model Discovery And Downloads
 

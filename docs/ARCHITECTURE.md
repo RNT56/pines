@@ -99,13 +99,17 @@ The router must never silently fall back to cloud. If local capability is missin
 
 `DeviceRuntimeMonitor` adapts local runtime defaults from physical memory, available process memory, and thermal state. Compact 6 GB devices use lower prefill, embedding batch, vector scan, and pressure-aware completion limits. iOS memory warnings soft-recover during active generation while emergency headroom remains; otherwise they stop the active run and unload transient MLX containers.
 
+The local TurboQuant path is controlled by a Pines-owned admission and evidence layer before MLX generation starts. That layer computes the admitted context, memory zones, fallback contract, selected user mode, context assembly plan, and downgrade/rejection reason. The bridge passes the admitted context and fallback policy into MLXLM generation parameters, records a RunDecision and calibration sample, and maps TurboQuant failures into typed stream failures rather than fatal termination or cloud retry.
+
+Evidence is tuple-scoped. A model detail surface may show a green compatibility pair for the pinned runtime while still showing a model/device/mode as unverified until benchmark evidence matches the active compatibility pair, model revision, tokenizer/profile/fallback hashes, device class, layout version, quality gate, and memory behavior.
+
 Vault retrieval stores both FP16 embeddings and compressed TurboQuant vector codes. Search first uses the compressed code path, filters by embedding model where possible, reranks with FP16 cosine, and falls back to SQLite FTS when embeddings are missing.
 
 The app links MLX through exact fork pins in `project.yml`:
 
-- `https://github.com/RNT56/mlx-swift` at `2064810c5b9b11b5dfdaf1a94ebff940d18fa649`
-- `https://github.com/RNT56/mlx-swift-lm` at `02d671a82dbe8d6591ace67f46705b7aa77209eb`
-- Nested `mlx` inside `RNT56/mlx-swift` at `871d270f518ee96229bfdae31ff7bafa1274bd2c`
+- `https://github.com/RNT56/mlx-swift` at `13b0b9399df2d20ceda1695d248064b7964bb28d`
+- `https://github.com/RNT56/mlx-swift-lm` at `68ab943300922ef86553100c2559881426bf8eee`
+- Nested `mlx` inside `RNT56/mlx-swift` at `1867d269a12fd7f317d255a00d5a23cd97a55424`
 - Nested `mlx-c` inside `RNT56/mlx-swift` at `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 
 Compatibility implementations for model families not yet present in linked MLX packages are split into `MLXCompatibleModels+Llama4.swift` and `MLXCompatibleModels+DeepseekV4.swift`.
