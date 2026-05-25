@@ -371,7 +371,7 @@ private actor LocalRuntimeSupervisor {
 }
 
 struct MLXRuntimeBridge: Sendable {
-    private static let turboQuantCompatibilityPairID =
+    static let turboQuantCompatibilityPairID =
         "mlx-swift-58f81f52deca7595baf37134ccc6c16c5ae509fc+mlx-swift-lm-e72036b2640353f1e94d28c3498d398cb8d51bf7"
 
     private let state = MLXRuntimeState()
