@@ -16,7 +16,7 @@
   "mlxSwiftLM": {
     "repo": "mlx-swift-lm",
     "branch": "tq/lm-layout-v5-default-device-tests",
-    "commit": "72227d1061c65ee9dc4f0b1507e79c7e4c182933",
+    "commit": "d817e2e4a6e59ddf0d97de2b7f88b18915e8bdec",
     "dirtyAtValidation": false
   },
   "schemaSet": {
@@ -234,7 +234,7 @@
     "Wave 3.5 source pin surface has been promoted to the final Wave 7 MLX branches, and project.yml, generated Xcode project references, Xcode Package.resolved, runtime compatibility pair ID, docs/TURBOQUANT.md, and this manifest are synchronized to that pair.",
     "Compatibility-pair status is green for local release gates. This does not create any Verified or Certified model/device/mode product claim; those still require imported real-device profile evidence.",
     "Layout V5 is now the default MLX layout on the device-test pair while Layout V4 remains supported for legacy/comparison runs.",
-    "mlx-swift-lm 72227d1061c65ee9dc4f0b1507e79c7e4c182933 adds typed throwing TurboQuant generation paths for the profile-backed Llama, Gemma, Qwen3, Qwen3 MoE, and Qwen3.5 families so default TurboQuant can run through the recoverable generation path instead of surfacing TurboQuantGenerationError.unsupportedModel.",
+    "mlx-swift-lm d817e2e4a6e59ddf0d97de2b7f88b18915e8bdec broadens typed throwing TurboQuant generation paths across the profile-backed Llama, Gemma, Qwen, Mistral, Phi, Granite, Exaone, SmolLM3, LFM2, and GLM4 MoE Lite families so default TurboQuant can run through the recoverable generation path instead of surfacing TurboQuantGenerationError.unsupportedModel.",
     "No online iPhone-class real device was available in this workspace; devicectl listed physical iPhone (physical iPhone), as unavailable. Real-device profile evidence remains pending and product compatibility claims must stay evidence-gated.",
     "The Pines commit recorded here is the Layout V5 device-test branch point; this manifest update is metadata-only."
   ],
@@ -242,8 +242,8 @@
     "branch": "tq/real-device-evidence-acceptance",
     "status": "release-green-local-gates-passed-layout-v5-default",
     "pinnedMLXSwift": "3f3cead9129bd6cf0f8bdf435236b39f96fb90ab",
-    "pinnedMLXSwiftLM": "72227d1061c65ee9dc4f0b1507e79c7e4c182933",
-    "compatibilityPairID": "mlx-swift-3f3cead9129bd6cf0f8bdf435236b39f96fb90ab+mlx-swift-lm-72227d1061c65ee9dc4f0b1507e79c7e4c182933",
+    "pinnedMLXSwiftLM": "d817e2e4a6e59ddf0d97de2b7f88b18915e8bdec",
+    "compatibilityPairID": "mlx-swift-3f3cead9129bd6cf0f8bdf435236b39f96fb90ab+mlx-swift-lm-d817e2e4a6e59ddf0d97de2b7f88b18915e8bdec",
     "releaseGate": "closed for compatibility-pair local release gates; real-device profile evidence is still required before Verified or Certified model/device/mode claims"
   }
 }
