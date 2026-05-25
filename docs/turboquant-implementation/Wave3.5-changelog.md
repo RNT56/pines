@@ -23,9 +23,9 @@ loop.
   - `mlx-swift-lm`: `e72036b2640353f1e94d28c3498d398cb8d51bf7`.
 - Final local MLX Wave 7 branches were committed but not reachable remotely:
   - `mlx-swift` `tq/wave7-core-platform` at
-    `d868f95246fd383075d0bad56c8951adf101755d`;
+    `13b0b9399df2d20ceda1695d248064b7964bb28d`;
   - `mlx-swift-lm` `tq/wave7-lm-platform` at
-    `c3ca6b13f28264f71a3e3972af980173d461f699`.
+    `68ab943300922ef86553100c2559881426bf8eee`.
 - `compatibility-pair.json` remained `pending`.
 - The only connected physical device reported by `xcrun xctrace list devices`
   was a Mac-class device. The iPhone-class device was offline, so the required
@@ -57,8 +57,8 @@ or promote Verified/Certified product claims while release gates remain open.
   - `RNT56/mlx-swift-lm` branch `tq/wave7-lm-platform`.
 - Created Pines branch `tq/integration-pin-mlx-production`.
 - Promoted Pines production pins to the final Wave 7 pair:
-  - `mlx-swift`: `d868f95246fd383075d0bad56c8951adf101755d`;
-  - `mlx-swift-lm`: `c3ca6b13f28264f71a3e3972af980173d461f699`.
+  - `mlx-swift`: `13b0b9399df2d20ceda1695d248064b7964bb28d`;
+  - `mlx-swift-lm`: `68ab943300922ef86553100c2559881426bf8eee`.
 - Regenerated the Xcode project with `scripts/ci/xcodegen.sh generate`.
 - Updated the Xcode package lockfile to the same pair.
 - Updated `MLXRuntimeBridge.turboQuantCompatibilityPairID` so run decisions,
