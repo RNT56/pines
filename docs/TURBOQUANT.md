@@ -11,8 +11,8 @@ Pine requests TurboQuant as the default local KV-cache strategy and stores vault
 - iOS memory warnings soft-recover through the runtime bridge while active generation still has emergency headroom; otherwise they stop the active local run and unload transient MLX containers.
 - Pine pins `RNT56/mlx-swift` and `RNT56/mlx-swift-lm` to exact TurboQuant fork revisions in `project.yml` and the generated Xcode project. CI rejects drift back to the pre-fix revisions.
 - Current pins:
-  - `RNT56/mlx-swift`: `58f81f52deca7595baf37134ccc6c16c5ae509fc`
-  - `RNT56/mlx-swift-lm`: `e72036b2640353f1e94d28c3498d398cb8d51bf7`
+  - `RNT56/mlx-swift`: `d868f95246fd383075d0bad56c8951adf101755d`
+  - `RNT56/mlx-swift-lm`: `c3ca6b13f28264f71a3e3972af980173d461f699`
   - Nested `mlx` inside `RNT56/mlx-swift`: `1867d269a12fd7f317d255a00d5a23cd97a55424`
   - Nested `mlx-c` inside `RNT56/mlx-swift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
 - `mlx-swift` exposes additive TurboQuant packed tensor APIs over MLX native packed quantization and quantized matmul, a deterministic PolarQuant/QJL reference codec, custom Metal encode/decode kernels, row-wise compressed-attention code blobs, direct compressed `QK^T`, direct compressed `AV`, a tiled online fused decode path for admitted 64/80/96/112/128/192/240/256 head dimensions, runtime device capabilities, selected kernel profiles, tiny latency probes, per-group QJL residual scaling, quality-gate metrics, and a runtime self-tested backend availability contract.
