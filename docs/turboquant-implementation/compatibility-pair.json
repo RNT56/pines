@@ -3,20 +3,20 @@
   "status": "green",
   "pines": {
     "repo": "pines",
-    "branch": "tq/integration-pin-mlx-production",
-    "commit": "e710f7a604d4318fae8a1c9aa25a8c1735fc9c76",
+    "branch": "tq/real-device-evidence-acceptance",
+    "commit": "83f31d0847e7557042849a891f9eb1d1340f1a7d",
     "dirtyAtValidation": false
   },
   "mlxSwift": {
     "repo": "mlx-swift",
-    "branch": "tq/wave7-core-platform",
-    "commit": "13b0b9399df2d20ceda1695d248064b7964bb28d",
+    "branch": "tq/layout-v5-default-device-tests",
+    "commit": "3f3cead9129bd6cf0f8bdf435236b39f96fb90ab",
     "dirtyAtValidation": false
   },
   "mlxSwiftLM": {
     "repo": "mlx-swift-lm",
-    "branch": "tq/wave7-lm-platform",
-    "commit": "68ab943300922ef86553100c2559881426bf8eee",
+    "branch": "tq/lm-layout-v5-default-device-tests",
+    "commit": "176b166ddda16aded4008123ac78600fdc0fafb9",
     "dirtyAtValidation": false
   },
   "schemaSet": {
@@ -40,7 +40,7 @@
     "OpenKVFormat": 1,
     "PlatformEvidenceDimensions": 1
   },
-  "validatedAt": "2026-05-25T15:12:29Z",
+  "validatedAt": "2026-05-25T20:08:26Z",
   "validationCommands": [
     {
       "repo": "pines",
@@ -233,15 +233,16 @@
     "Full Xcode validation is green on the final production pin pair. The previous xcodebuild package-resolution stall was resolved by removing ignored generated build artifacts and using locked package-resolution flags.",
     "Wave 3.5 source pin surface has been promoted to the final Wave 7 MLX branches, and project.yml, generated Xcode project references, Xcode Package.resolved, runtime compatibility pair ID, docs/TURBOQUANT.md, and this manifest are synchronized to that pair.",
     "Compatibility-pair status is green for local release gates. This does not create any Verified or Certified model/device/mode product claim; those still require imported real-device profile evidence.",
-    "No online iPhone-class real device was available in this workspace, so real-device profile evidence remains pending and product compatibility claims must stay evidence-gated.",
-    "The Pines commit recorded for Wave 3.5 is the pin-promotion code commit; this manifest update is metadata-only."
+    "Layout V5 is now the default MLX layout on the device-test pair while Layout V4 remains supported for legacy/comparison runs.",
+    "No online iPhone-class real device was available in this workspace; devicectl listed physical iPhone (physical iPhone), as unavailable. Real-device profile evidence remains pending and product compatibility claims must stay evidence-gated.",
+    "The Pines commit recorded here is the Layout V5 device-test branch point; this manifest update is metadata-only."
   ],
   "productionPinPromotion": {
-    "branch": "tq/integration-pin-mlx-production",
-    "status": "release-green-local-gates-passed",
-    "pinnedMLXSwift": "13b0b9399df2d20ceda1695d248064b7964bb28d",
-    "pinnedMLXSwiftLM": "68ab943300922ef86553100c2559881426bf8eee",
-    "compatibilityPairID": "mlx-swift-13b0b9399df2d20ceda1695d248064b7964bb28d+mlx-swift-lm-68ab943300922ef86553100c2559881426bf8eee",
+    "branch": "tq/real-device-evidence-acceptance",
+    "status": "release-green-local-gates-passed-layout-v5-default",
+    "pinnedMLXSwift": "3f3cead9129bd6cf0f8bdf435236b39f96fb90ab",
+    "pinnedMLXSwiftLM": "176b166ddda16aded4008123ac78600fdc0fafb9",
+    "compatibilityPairID": "mlx-swift-3f3cead9129bd6cf0f8bdf435236b39f96fb90ab+mlx-swift-lm-176b166ddda16aded4008123ac78600fdc0fafb9",
     "releaseGate": "closed for compatibility-pair local release gates; real-device profile evidence is still required before Verified or Certified model/device/mode claims"
   }
 }
