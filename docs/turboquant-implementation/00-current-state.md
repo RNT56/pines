@@ -18,11 +18,13 @@ Related Pines repo:
 
 ## Observed branches and commits
 
+Updated during W25 Wave 0 reconciliation on 2026-05-25.
+
 | Repo | Branch | Observed HEAD | Dirty state |
 | --- | --- | --- | --- |
-| `pines` | `codex/local-runtime-hardening` | `3c21a2d2ae9d2062881990f9529a916bbfa85571` | unrelated artifact workspace files are modified locally and were not included in this pin promotion |
-| `mlx-swift` | `codex/turboquant-core-completion` | `2064810c5b9b11b5dfdaf1a94ebff940d18fa649` | nested `Source/Cmlx/mlx`, `Source/Cmlx/mlx-c` modified before this doc pass |
-| `mlx-swift-lm` | `codex/turboquant-completion-hardening` | `02d671a82dbe8d6591ace67f46705b7aa77209eb` | clean before this doc pass |
+| `pines` | `codex/local-runtime-hardening` | `a198517b9a41634368b4af5bbb362941ec1eac6f` | clean in the W25 worker worktree |
+| `mlx-swift` | `codex/turboquant-core-completion` | `3f794f368a6c4b39684487e00f91fcb38fd644c1` | clean in the W1 worker worktree |
+| `mlx-swift-lm` | `codex/turboquant-completion-hardening` | `2f4e6de0f4a49babccf2171304b272253ac47293` | clean in the W4 worker worktree |
 
 ## Observed Pines pins
 
@@ -30,17 +32,23 @@ Related Pines repo:
 
 | Package | Revision |
 | --- | --- |
-| `MLXSwift` | `2064810c5b9b11b5dfdaf1a94ebff940d18fa649` |
-| `MLXSwiftLM` | `02d671a82dbe8d6591ace67f46705b7aa77209eb` |
+| `MLXSwift` | `c13bf4998f49a8b1772fbed79d94127e06610aae` |
+| `MLXSwiftLM` | `dccd34bb96853069a3599ea7ffc9241575566a0e` |
 
-`pines/docs/TURBOQUANT.md` now lists the same current-pin pair:
+The generated Xcode package resolution at
+`Pines.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+lists the same `MLXSwift` and `MLXSwiftLM` revisions as `project.yml`.
+
+`pines/docs/TURBOQUANT.md` currently lists a different older pair:
 
 | Package | Revision listed in `docs/TURBOQUANT.md` |
 | --- | --- |
 | `MLXSwift` | `2064810c5b9b11b5dfdaf1a94ebff940d18fa649` |
 | `MLXSwiftLM` | `02d671a82dbe8d6591ace67f46705b7aa77209eb` |
 
-Keeping `docs/TURBOQUANT.md`, `project.yml`, and the generated Xcode project synchronized is part of the release-train gate whenever the compatibility pair changes.
+This is documentation drift only in Wave 0. W25 records it; W0/INT-2A/INT-2B own any
+compatibility-pair or pin-state promotion, and production pin movement must wait for
+the later compatibility validation gates.
 
 ## Observed LM attention safety state
 
@@ -99,12 +107,12 @@ The following are not complete and remain release blockers for the long-context 
 P0 blockers:
 
 1. Product-path fatal removal or product-path avoidance in `mlx-swift-lm`.
-2. Cross-repo contracts and Pines shims.
-3. Mode/fallback contract.
+2. `TurboQuantStorageEstimate` or an explicitly declared replacement storage-estimate contract in `mlx-swift`.
+3. Mode/fallback contract, including fallback-contract hashing.
 4. Admission service.
 5. RunDecision ledger.
 6. Runtime bridge integration.
-7. Compatibility-pair validation.
+7. Compatibility-pair validation and pin/document synchronization.
 
 ## Current-state update procedure
 

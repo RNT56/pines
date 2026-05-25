@@ -4,19 +4,19 @@
   "pines": {
     "repo": "pines",
     "branch": "codex/local-runtime-hardening",
-    "commit": "78b210f5389e17479ecab2d2a0fbf161f5447b04",
-    "dirtyAtValidation": true
+    "commit": "a198517b9a41634368b4af5bbb362941ec1eac6f",
+    "dirtyAtValidation": false
   },
   "mlxSwift": {
     "repo": "mlx-swift",
     "branch": "codex/turboquant-core-completion",
-    "commit": "2064810c5b9b11b5dfdaf1a94ebff940d18fa649",
-    "dirtyAtValidation": true
+    "commit": "3f794f368a6c4b39684487e00f91fcb38fd644c1",
+    "dirtyAtValidation": false
   },
   "mlxSwiftLM": {
     "repo": "mlx-swift-lm",
     "branch": "codex/turboquant-completion-hardening",
-    "commit": "02d671a82dbe8d6591ace67f46705b7aa77209eb",
+    "commit": "2f4e6de0f4a49babccf2171304b272253ac47293",
     "dirtyAtValidation": false
   },
   "schemaSet": {
@@ -46,14 +46,14 @@
     {
       "repo": "pines",
       "command": "swift test --disable-automatic-resolution",
-      "result": "passed",
-      "notes": ""
+      "result": "pending",
+      "notes": "Reset during Wave 0 reconciliation for the updated pending pair."
     },
     {
       "repo": "pines",
       "command": "swift run --disable-automatic-resolution PinesCoreTestRunner",
-      "result": "passed",
-      "notes": ""
+      "result": "pending",
+      "notes": "Reset during Wave 0 reconciliation for the updated pending pair."
     },
     {
       "repo": "pines",
@@ -114,6 +114,8 @@
   },
   "notes": [
     "Pending validation. Do not use this file as production evidence until status is green.",
-    "Pines project pins and docs/TURBOQUANT.md name the same MLX pair on the compatibility branch."
+    "Wave 0 reconciliation updated this manifest to the current integration branch heads.",
+    "This manifest is not a production pin promotion.",
+    "Pines project pins and docs/TURBOQUANT.md require later W0/INT-2A reconciliation before this pair can turn green."
   ]
 }
