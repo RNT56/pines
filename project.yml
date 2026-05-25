@@ -142,7 +142,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.schtack.pines.tests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/pines.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/pines"
     dependencies:
+      - target: Pines
       - package: PinesCore
         product: PinesCore
       - package: MLXSwift
