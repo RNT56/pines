@@ -423,7 +423,7 @@ private actor LocalRuntimeSupervisor {
 
 struct MLXRuntimeBridge: Sendable {
     static let turboQuantCompatibilityPairID =
-        "mlx-swift-1797377f1dbb3cb14d2eb3638eba9eb81142bddf+mlx-swift-lm-f1a5e21afd46835ae76c214118117684f3bb7d7d"
+        "mlx-swift-c368fc34749fd5ee0bf9946b178c2bd1ddf45a59+mlx-swift-lm-cb8726f991a6e6e9eeadc60b34d65b14d2c4a1c9"
     static var turboQuantLayoutVersion: Int {
         #if canImport(MLX)
         MLX.TurboQuantAttentionLayout.currentVersion
