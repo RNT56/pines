@@ -16,7 +16,7 @@
   "mlxSwiftLM": {
     "repo": "mlx-swift-lm",
     "branch": "tq/lm-layout-v5-default-device-tests",
-    "commit": "9d3828f69448a643da3f33408597012aa05018c1",
+    "commit": "bbadcfade3f154faf056d6a9f2b54ee42043ae57",
     "dirtyAtValidation": false
   },
   "schemaSet": {
@@ -272,15 +272,15 @@
     "A targeted on-device MLXTurboQuantRuntimeSmokeTests run passed on physical iPhone. Real-device benchmark/profile evidence remains pending and product compatibility claims must stay evidence-gated.",
     "The Pines commit recorded here is the Layout V5 device-test branch point; this manifest update is metadata-only.",
     "mlx-swift 3941f325aac87f6dbbd44c475e33795a6ce9883d caches fused-attention query rows in threadgroup memory and moves mutable compressed-attention decode layout state out of the Metal templates for compressed decode, QK, AV, and fused decode, reducing per-token kernel-specialization churn while preserving compressed attention quality.",
-    "mlx-swift-lm 9d3828f69448a643da3f33408597012aa05018c1 pins the runtime-layout kernel revision, adds the Qwen3.5/Qwen3.6 Turbo8 proof pipeline, promotes Qwen production profiles to exact initial prefill plus throughput-oriented two-stage compressed decode, keeps turbo4v2/turbo3_5 guarded, defaults the strict release proof to decode query length 1, and hardens compressed decode for normal transposed Q/K/V layouts, update-failure fallback, packed fallback residency, and rotating single-token window masks.",
-    "TurboQuantQwenProof strict release matrix passed locally with fp16 Turbo8, 8K/16K contexts, query length 1, twoStageCompressed, 10/10 ok, and minimum compressed decode throughput 23.19 tok/s; 32K remains a stress gate."
+    "mlx-swift-lm bbadcfade3f154faf056d6a9f2b54ee42043ae57 pins the runtime-layout kernel revision, adds the Qwen3.5/Qwen3.6 Turbo8 proof and path-comparison pipeline, promotes Qwen production profiles to exact initial prefill plus throughput-oriented two-stage compressed decode, keeps turbo4v2/turbo3_5 guarded, corrects Turbo4V2 key-bit metadata across bundled and exported profiles, defaults the strict release proof to decode query length 1, and hardens compressed decode for normal transposed Q/K/V layouts, update-failure fallback, packed fallback residency, rotating single-token window masks, and Qwen 256-head throughput routing.",
+    "TurboQuantQwenProof strict Mac release proof passed locally with fp16 Turbo8, Qwen3.5 2B, 8K/16K contexts, query length 1, twoStageCompressed, 2/2 ok, and minimum compressed decode throughput 29.94 tok/s. Path comparison showed fused remains slower than two-stage for Qwen 256-head decode, so fused stays an optimization target rather than the production route; 32K remains a stress gate."
   ],
   "productionPinPromotion": {
     "branch": "tq/real-device-evidence-acceptance",
     "status": "release-green-local-qwen-proof-gates-passed",
     "pinnedMLXSwift": "3941f325aac87f6dbbd44c475e33795a6ce9883d",
-    "pinnedMLXSwiftLM": "9d3828f69448a643da3f33408597012aa05018c1",
-    "compatibilityPairID": "mlx-swift-3941f325aac87f6dbbd44c475e33795a6ce9883d+mlx-swift-lm-9d3828f69448a643da3f33408597012aa05018c1",
+    "pinnedMLXSwiftLM": "bbadcfade3f154faf056d6a9f2b54ee42043ae57",
+    "compatibilityPairID": "mlx-swift-3941f325aac87f6dbbd44c475e33795a6ce9883d+mlx-swift-lm-bbadcfade3f154faf056d6a9f2b54ee42043ae57",
     "releaseGate": "closed for local Qwen proof and focused compatibility gates; real-device profile evidence is still required before Verified or Certified model/device/mode claims"
   }
 }
