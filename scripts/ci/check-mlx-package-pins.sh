@@ -14,6 +14,7 @@ COMPATIBILITY_PAIR_JSON="docs/turboquant-implementation/compatibility-pair.json"
 MLX_RUNTIME_BRIDGE="Pines/Runtime/MLXRuntimeBridge.swift"
 
 OLD_MLX_SWIFT_REVISIONS=(
+  "f953ffa250d3c6625b263cc009a648f758d8d189"
   "e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77"
   "7ff42964f0e3bdb700c071f66faa865bde6abfae"
   "cd634260267dcd8e691bcb2ef9088c2050ca1f99"
@@ -25,6 +26,7 @@ OLD_MLX_SWIFT_REVISIONS=(
   "cbbfa6d82100ebc0dfbf29c91586adfeb0e6e37b"
 )
 OLD_MLX_SWIFT_LM_REVISIONS=(
+  "87ff1bd48747d256ee3b2abe972c86618c993031"
   "9bc0c9daff4b3c2103264148e3f963386732d447"
   "9700d15dfaca8e0cbbea5e0b62ef22a92d057c99"
   "4c97506a60d790ec6a514fd453f42186a7f5c9c9"
