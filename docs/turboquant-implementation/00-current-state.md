@@ -9,10 +9,10 @@ After the Layout V5 default device-test closeout, the active local compatibility
 | Repo | Branch | Release-green commit |
 | --- | --- | --- |
 | `pines` | `tq/real-device-evidence-acceptance` | branch head |
-| `mlx-swift` | `tq/layout-v5-default-device-tests` | `c368fc34749fd5ee0bf9946b178c2bd1ddf45a59` |
-| `mlx-swift-lm` | `tq/lm-layout-v5-default-device-tests` | `183b641e0437c64e24ac029420f5613268b2108a` |
+| `mlx-swift` | `tq/layout-v5-default-device-tests` | `f953ffa250d3c6625b263cc009a648f758d8d189` |
+| `mlx-swift-lm` | `tq/lm-layout-v5-default-device-tests` | `025134960a7259ec9b13eaf48d1957107d1836cf` |
 
-Pines pins `MLXSwift` to `c368fc34749fd5ee0bf9946b178c2bd1ddf45a59` and `MLXSwiftLM` to `183b641e0437c64e24ac029420f5613268b2108a` across `project.yml`, the generated Xcode project, the Xcode package lockfile, `docs/TURBOQUANT.md`, `MLXRuntimeBridge.turboQuantCompatibilityPairID`, and `compatibility-pair.json`.
+Pines pins `MLXSwift` to `f953ffa250d3c6625b263cc009a648f758d8d189` and `MLXSwiftLM` to `025134960a7259ec9b13eaf48d1957107d1836cf` across `project.yml`, the generated Xcode project, the Xcode package lockfile, `docs/TURBOQUANT.md`, `MLXRuntimeBridge.turboQuantCompatibilityPairID`, and `compatibility-pair.json`.
 
 Local release gates are green, including full SwiftPM validation and `bash scripts/ci/run-xcode-validation.sh all`. Layout V5 is the default MLX layout on this pair, with Layout V4 still supported for legacy/comparison runs. Real-device model/device/mode evidence remains pending and is still required before any `Verified` or `Certified` product claim.
 
