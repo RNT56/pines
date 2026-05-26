@@ -1426,7 +1426,7 @@
 			repositoryURL = "https://github.com/RNT56/mlx-swift";
 			requirement = {
 				kind = revision;
-				revision = 7d2d8aee172c8c2e95bf9c29b3ccbea7d6aabdcd;
+				revision = f39a50c557e6f005b21d6e531b8a97ca18bf7778;
 			};
 		};
 		A43A495519F824800780FBF4 /* XCRemoteSwiftPackageReference "SQLCipher.swift" */ = {
@@ -1442,7 +1442,7 @@
 			repositoryURL = "https://github.com/RNT56/mlx-swift-lm";
 			requirement = {
 				kind = revision;
-				revision = 5d0a6759176b4e52aa665bed0b7f8aa29d033261;
+				revision = 4fb418569627b0de9d41247bae4142653189847a;
 			};
 		};
 		ED47E05C90C98D4D028DE9BB /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
