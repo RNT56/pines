@@ -423,7 +423,7 @@ private actor LocalRuntimeSupervisor {
 
 struct MLXRuntimeBridge: Sendable {
     static let turboQuantCompatibilityPairID =
-        "mlx-swift-f953ffa250d3c6625b263cc009a648f758d8d189+mlx-swift-lm-025134960a7259ec9b13eaf48d1957107d1836cf"
+        "mlx-swift-f953ffa250d3c6625b263cc009a648f758d8d189+mlx-swift-lm-87ff1bd48747d256ee3b2abe972c86618c993031"
     private static let shortContextPlainKVTokenThreshold = 4_096
     private static let forceTurboQuantShortContextEnvironmentKey =
         "PINES_FORCE_TURBOQUANT_SHORT_CONTEXT"
