@@ -66,7 +66,7 @@ Machine-readable compatibility-pair files:
 Current status:
 
 - The active compatibility pair is green for local release gates.
-- Pines pins `mlx-swift` `5c12146a22cf2ad9fcc4b15d7387931279b4ba3b` and `mlx-swift-lm` `c2b29d5e37a94ce4255c7d2977f7a6120b83bf7a`.
+- Pines pins `mlx-swift` `5c12146a22cf2ad9fcc4b15d7387931279b4ba3b` and `mlx-swift-lm` `fab90a56bc3c34c5e48683162858ea16c6d37cf1`.
 - Layout V5 is the default TurboQuant layout on this pair; Layout V4 remains supported for legacy and comparison runs.
 - Full local Xcode validation has passed for the pair.
 - Real-device model/device/mode evidence is still required before any product surface may claim `Verified` or `Certified` compatibility.
