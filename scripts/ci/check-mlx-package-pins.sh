@@ -37,6 +37,8 @@ OLD_MLX_SWIFT_LM_REVISIONS=(
   "c8bcdf0f1f90e7f2c02c204bda7c5395a40a8ddb"
   "3fb0a48df5688615e6f948e0cffc93acf1266d86"
   "841faadf8b38408ed79de8a336be3eb7dcce8382"
+  "cb8726f991a6e6e9eeadc60b34d65b14d2c4a1c9"
+  "0764dd77ef0e349dcdf86f4c2deffe439a4df137"
   "7227cdbe1b034d4a352baf870edcc566411e1819"
   "f0c4eddd8da089695e018ac9eca4eea1895982e6"
   "839fc38af6fcc54573e654295fe28e867bfd31ba"
