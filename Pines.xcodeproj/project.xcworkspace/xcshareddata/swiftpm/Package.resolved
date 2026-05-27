@@ -42,7 +42,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift",
       "state" : {
-        "revision" : "d66854552723447241b86872aafc71fd241e414f"
+        "revision" : "a90d4612cf4baa4e294bdaca180a817dd4766b86"
       }
     },
     {
@@ -50,7 +50,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RNT56/mlx-swift-lm",
       "state" : {
-        "revision" : "fb79d680423dab29934ecedd9b7e774af1840ccf"
+        "revision" : "9343e2d034ca61106852954189bac5a34e74b103"
       }
     },
     {
