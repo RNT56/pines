@@ -6,15 +6,15 @@ This document records the observed local repository state at the start of the im
 
 After the Wave 0 baseline capture on 2026-05-31, the active local compatibility pair is failed/non-green:
 
-| Repo | Branch | Current pair commit |
+| Repo | Branch | Validation commit/pin |
 | --- | --- | --- |
-| `pines` | `tq/real-device-evidence-acceptance` | `e4d9e99b77b652be089be325e41a509eeb6cb033` with dirty work present during validation |
-| `mlx-swift` | `tq/layout-v5-default-device-tests` | `e31db29c5ad5dc4388283fe0288f5489ad85376d` with dirty work present during validation |
-| `mlx-swift-lm` | `tq/lm-layout-v5-default-device-tests` | `3bff28010e182019ab3d889c612c423aa483039d` with dirty work present during validation |
+| `pines` | `tq/real-device-evidence-acceptance` | `1f3cbc43289f3b4035fff2276c1f01206d616647` dirty validation base before this evidence update |
+| `mlx-swift` | `tq/layout-v5-default-device-tests` | `d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4` pushed continuation pin |
+| `mlx-swift-lm` | `tq/lm-layout-v5-default-device-tests` | `388dc6966116360566ab515689c83e67a7e3a1c3` pushed continuation pin |
 
-Pines pins `MLXSwift` to `e31db29c5ad5dc4388283fe0288f5489ad85376d` and `MLXSwiftLM` to `3bff28010e182019ab3d889c612c423aa483039d` across `project.yml`, the generated Xcode project, the Xcode package lockfile, `docs/TURBOQUANT.md`, `MLXRuntimeBridge.turboQuantCompatibilityPairID`, and `compatibility-pair.json`.
+Pines pins `MLXSwift` to `d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4` and `MLXSwiftLM` to `388dc6966116360566ab515689c83e67a7e3a1c3` across `project.yml`, the generated Xcode project, the Xcode package lockfile, `docs/TURBOQUANT.md`, `MLXRuntimeBridge.turboQuantCompatibilityPairID`, and `compatibility-pair.json`.
 
-Wave 0 current-pair evidence recorded passing Pines pin/build gates and Mac benchmark artifacts, but `mlx-swift swift test --filter TurboQuant` failed lower-bit QK reference checks and the app-hosted iOS smoke ended `failed_environmental` before install/launch. Historical pass, smoke, simulator, and Mac proof evidence is retained for audit only; it does not override the current failed status. Layout V6 is the default MLX layout on this pair, with Layout V4 and V5 still supported for legacy/comparison runs. Exact pins alone are unverified and real-device model/device/mode evidence remains required before any `Verified` or `Certified` product claim.
+Wave 0 current-pair evidence recorded passing Pines pin/build gates and Mac benchmark artifacts, while `mlx-swift swift test --filter TurboQuant` failed lower-bit QK reference checks and the Wave 0 app-hosted iOS smoke ended `failed_environmental` before install/launch. The continuation pass resolves the local TurboQuant test blocker and records exact-pin physical-device app-host smoke on physical iPhone, but compressed equal-context throughput remains far below raw FP16 and native backend performance parity is not proven. Historical pass, smoke, simulator, and Mac proof evidence is retained for audit only; it does not override the current failed status. Layout V6 is the default MLX layout on this pair, with Layout V4 and V5 still supported for legacy/comparison runs. Exact pins plus smoke evidence remain unverified and real-device model/device/mode evidence remains required before any `Verified` or `Certified` product claim.
 
 ## Observed workspace
 
