@@ -66,9 +66,9 @@ Machine-readable compatibility-pair files:
 Current status:
 
 - The active compatibility pair is failed/non-green after the Wave 0 baseline `turboquant-wave0-20260531T024557Z`.
-- Pines pins `mlx-swift` `d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4` and `mlx-swift-lm` `388dc6966116360566ab515689c83e67a7e3a1c3`.
+- Pines pins `mlx-swift` `d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4` and `mlx-swift-lm` `21eea68cb435bc5cfc16e2992984cc750646f87d`.
 - Layout V6 is the default TurboQuant layout on this pair; Layout V4 and V5 remain supported for legacy and comparison runs.
-- Current continuation evidence includes passing local TurboQuant gates and exact-pin physical-device app-host smoke on physical iPhone, but native backend performance parity and the full release benchmark/quality/fallback matrix remain incomplete.
+- Current continuation evidence includes passing local TurboQuant gates and exact-pin physical-device app-host smoke on physical iPhone, but that smoke is synthetic attention-shape evidence. Release comparisons now require `real-model-inference-v1`; native backend performance parity and the full release benchmark/quality/fallback matrix remain incomplete.
 - Historical pass, smoke, simulator, and Mac proof evidence is retained for audit only and cannot make the current pair green.
 - Real-device model/device/mode evidence is still required before any product surface may claim `Verified` or `Certified` compatibility.
 
