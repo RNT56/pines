@@ -65,10 +65,11 @@ Machine-readable compatibility-pair files:
 
 Current status:
 
-- The active compatibility pair is green for local release gates.
-- Pines pins `mlx-swift` `f953ffa250d3c6625b263cc009a648f758d8d189` and `mlx-swift-lm` `87ff1bd48747d256ee3b2abe972c86618c993031`.
-- Layout V5 is the default TurboQuant layout on this pair; Layout V4 remains supported for legacy and comparison runs.
-- Full local Xcode validation has passed for the pair.
+- The active compatibility pair is failed/non-green after the Wave 0 baseline `turboquant-wave0-20260531T024557Z`.
+- Pines pins `mlx-swift` `e31db29c5ad5dc4388283fe0288f5489ad85376d` and `mlx-swift-lm` `3bff28010e182019ab3d889c612c423aa483039d`.
+- Layout V6 is the default TurboQuant layout on this pair; Layout V4 and V5 remain supported for legacy and comparison runs.
+- Current Wave 0 evidence includes passing Pines pin/build gates and Mac benchmark artifacts, but `mlx-swift` TurboQuant tests failed and the app-hosted iOS smoke ended `failed_environmental` before install/launch.
+- Historical pass, smoke, simulator, and Mac proof evidence is retained for audit only and cannot make the current pair green.
 - Real-device model/device/mode evidence is still required before any product surface may claim `Verified` or `Certified` compatibility.
 
 Wave handoff logs:
@@ -111,7 +112,7 @@ These apply to all repos and all branches.
 Wave 7 implements W29+/MVP 6 platform contracts end to end while keeping every
 platform feature disabled by default, kill-switched, and evidence-required.
 
-Compatibility-pair `green` closes the local runtime-pair validation gate only. Evidence-backed model claims still require real hardware benchmark import through the evidence pipeline.
+Compatibility-pair `green` closes the local runtime-pair validation gate only. Exact pins alone establish an unverified compatibility identity; evidence-backed model claims still require real hardware benchmark import through the evidence pipeline.
 
 ## Implementation principle
 

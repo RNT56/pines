@@ -5,8 +5,8 @@ MLX_SWIFT_REPO="${MLX_SWIFT_REPO:-https://github.com/RNT56/mlx-swift}"
 MLX_SWIFT_LM_REPO="${MLX_SWIFT_LM_REPO:-https://github.com/RNT56/mlx-swift-lm}"
 MLX_SWIFT_MIN_REVISION="271597f767f37ce32c1ee07b94af06c14bf25761"
 MLX_SWIFT_LM_MIN_REVISION="fdadfc9c9933b5701e11ab1d1b97557c67420493"
-MLX_SWIFT_NESTED_MLX_REVISION="1867d269a12fd7f317d255a00d5a23cd97a55424"
-MLX_SWIFT_NESTED_MLX_C_REVISION="8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398"
+MLX_SWIFT_NESTED_MLX_REVISION="3885e5d4ea8e5ffe70e90802bf98e7ef4641f8ba"
+MLX_SWIFT_NESTED_MLX_C_REVISION="feba4101f6af646667d1947c0ad7837748a9ca5d"
 PROJECT_FILE="Pines.xcodeproj/project.pbxproj"
 XCODE_PACKAGE_RESOLVED="Pines.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 TURBOQUANT_DOC="docs/TURBOQUANT.md"
@@ -14,6 +14,7 @@ COMPATIBILITY_PAIR_JSON="docs/turboquant-implementation/compatibility-pair.json"
 MLX_RUNTIME_BRIDGE="Pines/Runtime/MLXRuntimeBridge.swift"
 
 OLD_MLX_SWIFT_REVISIONS=(
+  "a90d4612cf4baa4e294bdaca180a817dd4766b86"
   "f953ffa250d3c6625b263cc009a648f758d8d189"
   "e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77"
   "7ff42964f0e3bdb700c071f66faa865bde6abfae"
@@ -26,6 +27,7 @@ OLD_MLX_SWIFT_REVISIONS=(
   "cbbfa6d82100ebc0dfbf29c91586adfeb0e6e37b"
 )
 OLD_MLX_SWIFT_LM_REVISIONS=(
+  "18c8c8a37c1c1f87a77a3b4a0059406187675dbf"
   "87ff1bd48747d256ee3b2abe972c86618c993031"
   "9bc0c9daff4b3c2103264148e3f963386732d447"
   "9700d15dfaca8e0cbbea5e0b62ef22a92d057c99"
@@ -167,6 +169,32 @@ verify_nested_mlx_revisions() {
   rm -rf "$tmp_dir"
 }
 
+verify_compatibility_pair_policy() {
+  local expected_pair_id="$1"
+
+  python3 - "$COMPATIBILITY_PAIR_JSON" "$expected_pair_id" <<'PY'
+import json
+import sys
+
+path, expected_pair_id = sys.argv[1:]
+with open(path, encoding="utf-8") as handle:
+    data = json.load(handle)
+
+pair_id = data.get("compatibilityPairID")
+promotion_pair_id = (data.get("productionPinPromotion") or {}).get("compatibilityPairID")
+if pair_id != expected_pair_id or promotion_pair_id != expected_pair_id:
+    raise SystemExit(
+        f"{path} does not keep the authoritative compatibility pair ID synchronized with pins."
+    )
+
+claim_policy = data.get("claimPolicy") or {}
+if claim_policy.get("pinsOnlyEvidenceLevel") != "unverified":
+    raise SystemExit(f"{path} must keep pins-only evidence at Unverified.")
+if claim_policy.get("verifiedOrCertifiedProductClaimsAllowed") is not False:
+    raise SystemExit(f"{path} must not allow Verified/Certified product claims from pins.")
+PY
+}
+
 echo "Checking MLX fork package pins..."
 
 project_mlx_swift_revision="$(project_yml_revision MLXSwift)"
@@ -224,9 +252,10 @@ fi
 if ! grep -q "$expected_pair_id" "$MLX_RUNTIME_BRIDGE"; then
   fail "$MLX_RUNTIME_BRIDGE does not expose the expected compatibility pair ID $expected_pair_id."
 fi
+verify_compatibility_pair_policy "$expected_pair_id"
 
 verify_not_below_minimum "mlx-swift" "$MLX_SWIFT_REPO" "$project_mlx_swift_revision" "$MLX_SWIFT_MIN_REVISION"
 verify_not_below_minimum "mlx-swift-lm" "$MLX_SWIFT_LM_REPO" "$project_mlx_swift_lm_revision" "$MLX_SWIFT_LM_MIN_REVISION"
 verify_nested_mlx_revisions "$project_mlx_swift_revision"
 
-echo "MLX fork package pins are aligned and at or above the known-good minimum revisions."
+echo "MLX fork package pins are aligned and at or above the known-good minimum revisions. Pin alignment is not Verified/Certified evidence."

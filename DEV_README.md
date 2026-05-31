@@ -226,8 +226,8 @@ The iOS app links exact maintained MLX fork revisions through `project.yml` and 
 
 - `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `f953ffa250d3c6625b263cc009a648f758d8d189`
 - `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `87ff1bd48747d256ee3b2abe972c86618c993031`
-- Nested `mlx` inside `MLXSwift`: `1867d269a12fd7f317d255a00d5a23cd97a55424`
-- Nested `mlx-c` inside `MLXSwift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
+- Nested `mlx` inside `MLXSwift`: `3885e5d4ea8e5ffe70e90802bf98e7ef4641f8ba`
+- Nested `mlx-c` inside `MLXSwift`: `feba4101f6af646667d1947c0ad7837748a9ca5d`
 
 These pins are intentional because Pines consumes additive TurboQuant and compatibility APIs not assumed to exist in upstream package releases yet.
 

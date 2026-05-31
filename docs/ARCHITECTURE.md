@@ -109,8 +109,8 @@ The app links MLX through exact fork pins in `project.yml`:
 
 - `https://github.com/RNT56/mlx-swift` at `f953ffa250d3c6625b263cc009a648f758d8d189`
 - `https://github.com/RNT56/mlx-swift-lm` at `87ff1bd48747d256ee3b2abe972c86618c993031`
-- Nested `mlx` inside `RNT56/mlx-swift` at `1867d269a12fd7f317d255a00d5a23cd97a55424`
-- Nested `mlx-c` inside `RNT56/mlx-swift` at `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
+- Nested `mlx` inside `RNT56/mlx-swift` at `3885e5d4ea8e5ffe70e90802bf98e7ef4641f8ba`
+- Nested `mlx-c` inside `RNT56/mlx-swift` at `feba4101f6af646667d1947c0ad7837748a9ca5d`
 
 Compatibility implementations for model families not yet present in linked MLX packages are split into `MLXCompatibleModels+Llama4.swift` and `MLXCompatibleModels+DeepseekV4.swift`.
 
