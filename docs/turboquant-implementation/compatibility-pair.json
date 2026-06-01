@@ -10,13 +10,13 @@
   "mlxSwift": {
     "repo": "mlx-swift",
     "branch": "tq/layout-v5-default-device-tests",
-    "commit": "f7bbe43796598fe0fb6d87428ac98e25a4b58fb0",
+    "commit": "f41cd547b2ce61dea2d8d41df3d767559be3a52c",
     "dirtyAtValidation": false
   },
   "mlxSwiftLM": {
     "repo": "mlx-swift-lm",
     "branch": "tq/lm-layout-v5-default-device-tests",
-    "commit": "a355c8f0141ce5a726b52de28b0d6680812cc49b",
+    "commit": "e3b9638cade64367e82dd93ccbb1e703ffb22b60",
     "dirtyAtValidation": false
   },
   "wave0Baseline": {
@@ -559,8 +559,8 @@
     }
   },
   "notes": [
-    "Continuation pins mlx-swift f7bbe43796598fe0fb6d87428ac98e25a4b58fb0, which includes native affine K8/V4 mixed quantized SDPA wrappers, production native TurboQuant backend identity reporting, nested mlx 5267f0de3030682e9bf8d1145212a650138531a4, and nested mlx-c 14934a02649f3185ae97fcf8812beacc18046c7e.",
-    "Continuation pins mlx-swift-lm a355c8f0141ce5a726b52de28b0d6680812cc49b, which routes Qwen throughput profiles to affine K8/V4, quantizes eligible prompt caches before steady-state decode, records active K8/V4 attention paths in runtime snapshots, and exposes the real-model-inference-v1 evidence suite.",
+    "Continuation pins mlx-swift f41cd547b2ce61dea2d8d41df3d767559be3a52c, which includes native affine K8/V4 mixed quantized SDPA wrappers, production native TurboQuant backend identity reporting, nested mlx 62067af1447bf3bd5b4a338e18f9e150f6b677f5, and nested mlx-c 14934a02649f3185ae97fcf8812beacc18046c7e.",
+    "Continuation pins mlx-swift-lm e3b9638cade64367e82dd93ccbb1e703ffb22b60, which routes Qwen throughput profiles to affine K8/V4, quantizes eligible prompt caches before steady-state decode, records active K8/V4 attention paths in runtime snapshots, and exposes the real-model-inference-v1 evidence suite.",
     "The current continuation pair remains failed/non-green until native-performance, real-model-inference, full benchmark-matrix, performance-parity, quality-memory, and fallback evidence pass; historical app-host smoke from earlier pins is retained only as prior evidence.",
     "Post-Wave0 stabilization updated the current pair with passing mlx-swift TurboQuant tests, passing mlx-swift-lm TurboQuant tests, passing Pines pin/TurboQuant tests, and a passing app-hosted physical-device iOS smoke on physical iPhone for the exact pins.",
     "The current physical-device smoke artifact is artifacts/ios-turboquant-bench-20260531T132622Z. It reports 8K qwen3.5-2b turbo4v2 synthetic attention-shape smoke: compressed 48.95 tok/s, plain 643.10 tok/s, speed ratio 0.0761, cosine 0.999992, and 2.21x KV memory reduction. The manifest classifies this smoke-only evidence as productClaimLevel=unverified, realModelInferenceEvidence=missing, and nativeBackendPerformanceEvidence=not-proven; future app-host reruns emit that classification directly in diagnostics.",
@@ -601,13 +601,13 @@
   ],
   "productionPinPromotion": {
     "branch": "tq/real-device-evidence-acceptance",
-    "pinnedMLXSwift": "f7bbe43796598fe0fb6d87428ac98e25a4b58fb0",
-    "pinnedMLXSwiftLM": "a355c8f0141ce5a726b52de28b0d6680812cc49b",
-    "compatibilityPairID": "mlx-swift-f7bbe43796598fe0fb6d87428ac98e25a4b58fb0+mlx-swift-lm-a355c8f0141ce5a726b52de28b0d6680812cc49b",
-    "releaseGate": "non-green after affine K8/V4 continuation: Pines pins mlx-swift f7bbe43796598fe0fb6d87428ac98e25a4b58fb0 plus mlx-swift-lm a355c8f0141ce5a726b52de28b0d6680812cc49b. Local gates pass and Mac real-model inference evidence exists, but compressed equal-context throughput remains below raw FP16, exact-pin physical-device evidence is still synthetic smoke only, and full release benchmark/quality/fallback evidence is incomplete before any Verified or Certified claim."
+    "pinnedMLXSwift": "f41cd547b2ce61dea2d8d41df3d767559be3a52c",
+    "pinnedMLXSwiftLM": "e3b9638cade64367e82dd93ccbb1e703ffb22b60",
+    "compatibilityPairID": "mlx-swift-f41cd547b2ce61dea2d8d41df3d767559be3a52c+mlx-swift-lm-e3b9638cade64367e82dd93ccbb1e703ffb22b60",
+    "releaseGate": "non-green after affine K8/V4 continuation: Pines pins mlx-swift f41cd547b2ce61dea2d8d41df3d767559be3a52c plus mlx-swift-lm e3b9638cade64367e82dd93ccbb1e703ffb22b60. Local gates pass and Mac real-model inference evidence exists, but compressed equal-context throughput remains below raw FP16, exact-pin physical-device evidence is still synthetic smoke only, and full release benchmark/quality/fallback evidence is incomplete before any Verified or Certified claim."
   },
-  "statusReason": "Authoritative current-pair status is failed/non-green. The continuation pair pins mlx-swift f7bbe43796598fe0fb6d87428ac98e25a4b58fb0 and mlx-swift-lm a355c8f0141ce5a726b52de28b0d6680812cc49b, adding native affine K8/V4 mixed quantized SDPA and LM prompt-cache routing. Exact-pin physical-device app-host smoke completed on physical iPhone, but it is synthetic attention-shape smoke only. Release comparisons now require real model inference. Mac real-model inference evidence exists, performance parity is not achieved, and full release benchmark/quality/fallback evidence is still incomplete.",
-  "compatibilityPairID": "mlx-swift-f7bbe43796598fe0fb6d87428ac98e25a4b58fb0+mlx-swift-lm-a355c8f0141ce5a726b52de28b0d6680812cc49b",
+  "statusReason": "Authoritative current-pair status is failed/non-green. The continuation pair pins mlx-swift f41cd547b2ce61dea2d8d41df3d767559be3a52c and mlx-swift-lm e3b9638cade64367e82dd93ccbb1e703ffb22b60, adding native affine K8/V4 mixed quantized SDPA and LM prompt-cache routing. Exact-pin physical-device app-host smoke completed on physical iPhone, but it is synthetic attention-shape smoke only. Release comparisons now require real model inference. Mac real-model inference evidence exists, performance parity is not achieved, and full release benchmark/quality/fallback evidence is still incomplete.",
+  "compatibilityPairID": "mlx-swift-f41cd547b2ce61dea2d8d41df3d767559be3a52c+mlx-swift-lm-e3b9638cade64367e82dd93ccbb1e703ffb22b60",
   "claimPolicy": {
     "pinsOnlyEvidenceLevel": "unverified",
     "verifiedOrCertifiedProductClaimsAllowed": false,
