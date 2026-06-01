@@ -10,13 +10,13 @@
   "mlxSwift": {
     "repo": "mlx-swift",
     "branch": "tq/layout-v5-default-device-tests",
-    "commit": "d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4",
+    "commit": "f7bbe43796598fe0fb6d87428ac98e25a4b58fb0",
     "dirtyAtValidation": false
   },
   "mlxSwiftLM": {
     "repo": "mlx-swift-lm",
     "branch": "tq/lm-layout-v5-default-device-tests",
-    "commit": "21eea68cb435bc5cfc16e2992984cc750646f87d",
+    "commit": "a355c8f0141ce5a726b52de28b0d6680812cc49b",
     "dirtyAtValidation": false
   },
   "wave0Baseline": {
@@ -559,12 +559,13 @@
     }
   },
   "notes": [
-    "Continuation pins mlx-swift d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4, which includes native segmented backend identity reporting and the nested mlx 638a5ed6ee68b18112aa73c8193a21110c4508d4 native TurboQuant Metal backend probe.",
-    "Continuation pins mlx-swift-lm 21eea68cb435bc5cfc16e2992984cc750646f87d, which bounds hybrid hot residency, preserves selector diagnostics across checkpoints, records selected segmented-vs-decoded fallback routes, and exposes the real-model-inference-v1 evidence suite.",
+    "Continuation pins mlx-swift f7bbe43796598fe0fb6d87428ac98e25a4b58fb0, which includes native affine K8/V4 mixed quantized SDPA wrappers, production native TurboQuant backend identity reporting, nested mlx 5267f0de3030682e9bf8d1145212a650138531a4, and nested mlx-c 14934a02649f3185ae97fcf8812beacc18046c7e.",
+    "Continuation pins mlx-swift-lm a355c8f0141ce5a726b52de28b0d6680812cc49b, which routes Qwen throughput profiles to affine K8/V4, quantizes eligible prompt caches before steady-state decode, records active K8/V4 attention paths in runtime snapshots, and exposes the real-model-inference-v1 evidence suite.",
     "The current continuation pair remains failed/non-green until native-performance, real-model-inference, full benchmark-matrix, performance-parity, quality-memory, and fallback evidence pass; historical app-host smoke from earlier pins is retained only as prior evidence.",
     "Post-Wave0 stabilization updated the current pair with passing mlx-swift TurboQuant tests, passing mlx-swift-lm TurboQuant tests, passing Pines pin/TurboQuant tests, and a passing app-hosted physical-device iOS smoke on physical iPhone for the exact pins.",
     "The current physical-device smoke artifact is artifacts/ios-turboquant-bench-20260531T132622Z. It reports 8K qwen3.5-2b turbo4v2 synthetic attention-shape smoke: compressed 48.95 tok/s, plain 643.10 tok/s, speed ratio 0.0761, cosine 0.999992, and 2.21x KV memory reduction. The manifest classifies this smoke-only evidence as productClaimLevel=unverified, realModelInferenceEvidence=missing, and nativeBackendPerformanceEvidence=not-proven; future app-host reruns emit that classification directly in diagnostics.",
-    "The pair remains failed/non-green because compressed equal-context throughput is far below raw FP16 and production native MLX fused compressed-domain attention is still not available by default. TurboQuant remains a capacity route until later evidence proves parity.",
+    "Mac real-model Qwen3.5-2B evidence for the current local pair is present: 32K affine K8/V4 reaches 33.20 tok/s vs FP16 42.74 tok/s (0.777x), while 64K reaches 17.57 tok/s vs FP16 32.31 tok/s (0.544x). Artifacts are under ../mlx-forks/mlx-swift-lm/artifacts/real-model-k8v4-idle-32k-20260601T101644Z and ../mlx-forks/mlx-swift-lm/artifacts/real-model-k8v4-idle-64k-20260601T102000Z.",
+    "The pair remains failed/non-green because compressed equal-context throughput is still below raw FP16, current physical-device evidence for these exact pins is synthetic smoke only, and full release benchmark/quality/fallback evidence is incomplete. TurboQuant remains a capacity route until later evidence proves parity.",
     "Authoritative current-pair status is failed/non-green. Historical pass, smoke, simulator, and Mac proof evidence remains retained below but is superseded by the Wave 0 baseline and cannot green the current pair.",
     "Pins alone establish only an unverified compatibility identity. Verified and Certified product labels require accepted real-device evidence for the exact model/device/mode tuple plus passing quality, memory, throughput, and fallback gates.",
     "Wave 2 INT-2A updated project.yml, generated Xcode project pins, Xcode Package.resolved, and docs/TURBOQUANT.md to the validated Wave 1 MLX pair.",
@@ -600,13 +601,13 @@
   ],
   "productionPinPromotion": {
     "branch": "tq/real-device-evidence-acceptance",
-    "pinnedMLXSwift": "d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4",
-    "pinnedMLXSwiftLM": "21eea68cb435bc5cfc16e2992984cc750646f87d",
-    "compatibilityPairID": "mlx-swift-d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4+mlx-swift-lm-21eea68cb435bc5cfc16e2992984cc750646f87d",
-    "releaseGate": "non-green after native-probe continuation: Pines pins mlx-swift d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4 plus mlx-swift-lm 21eea68cb435bc5cfc16e2992984cc750646f87d. Local gates and exact-pin physical-device smoke have passed, but release comparisons now require real model inference; compressed equal-context throughput remains below raw FP16, native backend performance parity is not proven, and full release benchmark/quality/fallback evidence is incomplete before any Verified or Certified claim."
+    "pinnedMLXSwift": "f7bbe43796598fe0fb6d87428ac98e25a4b58fb0",
+    "pinnedMLXSwiftLM": "a355c8f0141ce5a726b52de28b0d6680812cc49b",
+    "compatibilityPairID": "mlx-swift-f7bbe43796598fe0fb6d87428ac98e25a4b58fb0+mlx-swift-lm-a355c8f0141ce5a726b52de28b0d6680812cc49b",
+    "releaseGate": "non-green after affine K8/V4 continuation: Pines pins mlx-swift f7bbe43796598fe0fb6d87428ac98e25a4b58fb0 plus mlx-swift-lm a355c8f0141ce5a726b52de28b0d6680812cc49b. Local gates pass and Mac real-model inference evidence exists, but compressed equal-context throughput remains below raw FP16, exact-pin physical-device evidence is still synthetic smoke only, and full release benchmark/quality/fallback evidence is incomplete before any Verified or Certified claim."
   },
-  "statusReason": "Authoritative current-pair status is failed/non-green. The continuation pair pins mlx-swift d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4 and mlx-swift-lm 21eea68cb435bc5cfc16e2992984cc750646f87d, adding native backend identity reporting plus bounded hybrid selected-attention diagnostics. Exact-pin physical-device app-host smoke completed on physical iPhone, but it is synthetic attention-shape smoke only. Release comparisons now require real model inference, performance parity is not achieved, native backend performance evidence is not complete, and full release benchmark/quality/fallback evidence is still incomplete.",
-  "compatibilityPairID": "mlx-swift-d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4+mlx-swift-lm-21eea68cb435bc5cfc16e2992984cc750646f87d",
+  "statusReason": "Authoritative current-pair status is failed/non-green. The continuation pair pins mlx-swift f7bbe43796598fe0fb6d87428ac98e25a4b58fb0 and mlx-swift-lm a355c8f0141ce5a726b52de28b0d6680812cc49b, adding native affine K8/V4 mixed quantized SDPA and LM prompt-cache routing. Exact-pin physical-device app-host smoke completed on physical iPhone, but it is synthetic attention-shape smoke only. Release comparisons now require real model inference. Mac real-model inference evidence exists, performance parity is not achieved, and full release benchmark/quality/fallback evidence is still incomplete.",
+  "compatibilityPairID": "mlx-swift-f7bbe43796598fe0fb6d87428ac98e25a4b58fb0+mlx-swift-lm-a355c8f0141ce5a726b52de28b0d6680812cc49b",
   "claimPolicy": {
     "pinsOnlyEvidenceLevel": "unverified",
     "verifiedOrCertifiedProductClaimsAllowed": false,
