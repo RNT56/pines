@@ -423,7 +423,7 @@ private actor LocalRuntimeSupervisor {
 
 struct MLXRuntimeBridge: Sendable {
     static let turboQuantCompatibilityPairID =
-        "mlx-swift-5a8b0be0c471ad5e36c1a9da4a41d6b9a96853d8+mlx-swift-lm-b0b4ef0fd5949bb0b95bbd2f43f085105425b2f6"
+        "mlx-swift-11bee366b7976a6cc3a110feb4173046fcbc45bf+mlx-swift-lm-c649fe25b0d21c9b5d026f1efbc5af044732c0f8"
 
     /// N2: prompt-length admission floor for draft-model-free self-speculation (lever ①).
     /// Speculation is a long-context lever (crossover ≈12–16K; N7 async prefetch erases the
