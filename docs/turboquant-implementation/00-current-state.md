@@ -8,32 +8,29 @@ After the Wave 0 baseline capture on 2026-05-31, the active local compatibility 
 
 | Repo | Branch | Validation commit/pin |
 | --- | --- | --- |
-| `pines` | `tq/real-device-evidence-acceptance` | `1f3cbc43289f3b4035fff2276c1f01206d616647` dirty validation base before this evidence update |
-| `mlx-swift` | `tq/layout-v5-default-device-tests` | `f41cd547b2ce61dea2d8d41df3d767559be3a52c` pushed continuation pin |
-| `mlx-swift-lm` | `tq/lm-layout-v5-default-device-tests` | `e3b9638cade64367e82dd93ccbb1e703ffb22b60` pushed continuation pin |
+| `pines` | `tq/real-device-evidence-acceptance` | `ebc1d80aba9466da5e72690b26d9155aec72836d` dirty validation base before this evidence update |
+| `mlx-swift` | `tq/layout-v5-default-device-tests` | `5a8b0be0c471ad5e36c1a9da4a41d6b9a96853d8` pushed platform-aware Metal and Apple-mobile JIT compatibility pin |
+| `mlx-swift-lm` | `tq/lm-layout-v5-default-device-tests` | `b0b4ef0fd5949bb0b95bbd2f43f085105425b2f6` pushed exact-core integration pin |
 
-Pines pins `MLXSwift` to `f41cd547b2ce61dea2d8d41df3d767559be3a52c` and `MLXSwiftLM` to `e3b9638cade64367e82dd93ccbb1e703ffb22b60` across `project.yml`, the generated Xcode project, the Xcode package lockfile, `docs/TURBOQUANT.md`, `MLXRuntimeBridge.turboQuantCompatibilityPairID`, and `compatibility-pair.json`.
+Pines pins `MLXSwift` to `5a8b0be0c471ad5e36c1a9da4a41d6b9a96853d8` and `MLXSwiftLM` to `b0b4ef0fd5949bb0b95bbd2f43f085105425b2f6` across `project.yml`, the generated Xcode project, the Xcode package lockfile, `docs/TURBOQUANT.md`, `MLXRuntimeBridge.turboQuantCompatibilityPairID`, and `compatibility-pair.json`.
 
-Wave 0 current-pair evidence recorded passing Pines pin/build gates and Mac benchmark artifacts, while `mlx-swift swift test --filter TurboQuant` failed lower-bit QK reference checks and the Wave 0 app-hosted iOS smoke ended `failed_environmental` before install/launch. The continuation pass resolves the local TurboQuant test blocker, wires native affine K8/V4 mixed quantized SDPA through the MLX Swift LM cache path, and records exact-pin physical-device app-host smoke on physical iPhone, but that smoke is a synthetic attention-shape benchmark. Mac real-model inference evidence exists for Qwen3.5-2B at 32K and 64K, but compressed equal-context throughput remains below raw FP16 and parity is not achieved. Historical pass, smoke, simulator, and Mac proof evidence is retained for audit only; it does not override the current failed status. Layout V4 is the production default for new MLX attention layout requests; Layout V5/V6 remain supported for explicit experimental, benchmark, and compatibility runs only. Exact pins plus smoke evidence remain unverified and real-device model/device/mode evidence remains required before any `Verified` or `Certified` product claim.
+Wave 0 evidence recorded passing Pines pin/build gates and Mac benchmark artifacts, while `mlx-swift swift test --filter TurboQuant` failed lower-bit QK reference checks and the Wave 0 app-hosted iOS smoke ended `failed_environmental` before install/launch. The continuation pass resolves the local TurboQuant test blocker, wires native affine K8/V4 mixed quantized SDPA through the MLX Swift LM cache path, and records exact-current-pin physical-device app-host smoke on physical iPhone in `20260712T150706Z-ios-exact-pair-smoke.md`. A focused exact-pair Qwen 3.5 0.8B `real-model-inference-v1` comparison also passes at 4K in `20260712T151432Z-ios-qwen35-08b-realmodel-smoke.md`, but its two-repeat throughput interval is wide and selected-path diagnostics are absent. Mac real-model inference evidence exists for Qwen3.5-2B at 32K and 64K, but it belongs to an earlier tuple. Historical pass, smoke, simulator, and Mac proof evidence is retained for audit only; it does not override the current failed status. Layout V4 is the production default for new MLX attention layout requests; Layout V5/V6 remain supported for explicit experimental, benchmark, and compatibility runs only. Exact pins plus focused smoke evidence remain unverified and a complete imported real-device model/device/mode evidence tuple remains required before any `Verified` or `Certified` product claim.
 
-### Pending upstream adoption: N2 self-speculation (lever ①) + N4 codec
+### Adopted N2 self-speculation (lever ①) + N4 codec surface
 
-`mlx-swift-lm` `948e18d7e14c37453f565c93a71752fed940a955` now exposes
+`mlx-swift-lm` `b0b4ef0fd5949bb0b95bbd2f43f085105425b2f6` exposes
 draft-model-free self-speculation as a product API: `GenerateParameters.selfSpeculationMode`
 (`.off` default | `.promptLookup`) routed via `makeGenerationIterator(...)`, bit-exact for
 greedy/no-processor and falling back to exact decode otherwise (incl. non-trimmable hybrid
 caches). It pairs with the validated N7 async-prefetch path (16K long-doc 1.43→1.76×). `mlx-swift`
-`6bfa04e…`/`4a83f63…` also adds the data-free Gaussian Lloyd-Max payload codec format
+also adds the data-free Gaussian Lloyd-Max payload codec format
 (`TurboQuantReferenceFormat.gaussianLloydMax`, 3.2× at equal quality), pending a Metal decode kernel.
 
-**This is NOT yet pinned here.** Adopting it requires advancing the MLX pin pair to
-mlx-swift `cb1cd1e4c1bd20b2266b23d490880677f2bd4291` + mlx-swift-lm
-`948e18d7e14c37453f565c93a71752fed940a955` across all six pin sites AND regenerating
-`compatibility-pair.json` via the wave0 validation harness (the evidence artifact must be
-harness-generated, not hand-edited) plus wiring `selfSpeculationMode` into
-`MLXRuntimeBridge.GenerateParameters`. The harness's full evidence needs the deferred A-series
-device run, so the pair would advance as `failed`/`unverified` until that lands. Self-speculation
-ships default-off, so it is inert (no behavior change) until explicitly enabled + device-validated.
+The integration pair now pins mlx-swift `5a8b0be0c471ad5e36c1a9da4a41d6b9a96853d8`
+plus mlx-swift-lm `b0b4ef0fd5949bb0b95bbd2f43f085105425b2f6`, and Pines wires
+`selfSpeculationMode` into `MLXRuntimeBridge.GenerateParameters`. The pair remains
+`failed`/`unverified` until exact-pair A-series evidence and the remaining release gates land.
+Self-speculation ships default-off, so it is inert until explicitly enabled and device-validated.
 
 Current continuation work adds explicit benchmark coverage and labels for
 `affineK8V4`, `affineK8V3`, `affineK8V2`, `mlxAffine-q8`, `affineInt4`,
