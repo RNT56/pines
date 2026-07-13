@@ -2,7 +2,7 @@
 
 This is the technical handbook for Pines. The main [README](README.md) is user-facing; this file is for people building, auditing, extending, or performance-tuning the app.
 
-Pines is a source-available iOS 26 AI workbench built around local MLX Swift inference, BYOK cloud routing, private vault context, MCP Streamable HTTP, policy-gated tools, GRDB persistence, optional CloudKit sync, Watch support, and pinned Schtack-maintained MLX forks.
+Pines is a source-available iOS 17+ AI workbench built around local MLX Swift inference, BYOK cloud routing, private vault context, MCP Streamable HTTP, policy-gated tools, GRDB persistence, optional CloudKit sync, Watch support, and pinned Schtack-maintained MLX forks.
 
 ## Fast Path
 
@@ -31,8 +31,8 @@ Project generation is pinned through `scripts/ci/xcodegen.sh` to XcodeGen `2.45.
 
 ## Platform And Toolchain
 
-- App deployment target: iOS `26.0`.
-- Watch target deployment: watchOS `26.0`.
+- App deployment target: iOS `17.0`.
+- Watch target deployment: watchOS `10.0`.
 - Xcode project source of truth: `project.yml`.
 - Generated project: `Pines.xcodeproj`, committed and drift-checked.
 - Swift package tools version: Swift `6.2`.
@@ -115,7 +115,7 @@ Provider lifecycle records are generic on purpose. OpenAI Files/vector stores, A
 
 ## Persistence And Sync
 
-The local store is GRDB/SQLite. Schema source of truth is `Sources/PinesCore/Persistence/DatabaseSchema.swift`; the current schema version is `12`.
+The local store is GRDB/SQLite. Schema source of truth is `Sources/PinesCore/Persistence/DatabaseSchema.swift`; the current schema version is `26`.
 
 When changing persistence:
 
@@ -128,7 +128,9 @@ When changing persistence:
 - Add indexes for list, sync, search, and vector-scan paths before the UI depends on them.
 - Update core tests or `PinesCoreTestRunner` for schema contract changes.
 
-CloudKit is optional and private-database scoped. Do not sync API keys, model binaries, prompt caches, generated embeddings/vector codes by default, transient browser/tool state, or local chat attachment files. Generated embeddings and compressed vector codes sync only when private iCloud sync and the separate embedding sync toggle are both enabled.
+CloudKit is optional and private-database scoped. It synchronizes settings, Project Spaces, conversations/messages, and enabled Vault metadata/chunks through encrypted payload records; project tombstones unlink child chat and Vault records on peers. Do not sync API keys, model binaries, prompt caches, TurboQuant KV snapshots, generated embeddings/vector codes by default, transient browser/tool state, or local chat attachment files. Generated embeddings and compressed vector codes sync only when private iCloud sync and the separate embedding sync toggle are both enabled.
+
+The app model owns one observable CloudKit sync status with the current phase, last attempt, last success, redacted error, and trigger. Settings exposes that state and a bounded manual retry. A successful transport/merge run is not evidence that user-visible conflict resolution is complete; conflict persistence and resolution UI remain separate product work.
 
 For local device builds, pass `DEVELOPMENT_TEAM` to `xcodebuild` or set it in an untracked local build configuration. Keep team IDs out of the generated project and `project.yml`.
 
@@ -159,6 +161,8 @@ Hard requirements:
 - Local vault and MCP resource context must require per-turn approval before entering a cloud request.
 - Provider-hosted files, caches, vector stores, batches, generated artifacts, live/realtime sessions, research runs, token counting, and hosted tools must be labeled as cloud/provider resources and kept distinct from local Vault data.
 - Browser, web, and MCP outputs are untrusted model context.
+- Arbitrary web fetch/browser top-level URLs must pass the public-host gate; web fetch also validates resolved addresses, redirects, and final URLs.
+- Finite provider, MCP, OAuth, Brave Search, and credential-validation response bodies must use `BoundedHTTPResponse` limits rather than unbounded `URLSession.data(for:)` ingestion.
 - Browser automation must require visible approval for login, checkout, posting, upload, credential-adjacent, and remote-state-changing actions.
 - Tool execution is deny-by-default and must pass `ToolPolicyGate`.
 
@@ -176,6 +180,8 @@ If cloud is required but not configured, fail into a consent/configuration path 
 Performance-sensitive work must respect iOS memory pressure, thermal state, Low Power Mode, and the device profile returned by `DeviceRuntimeMonitor`.
 
 TurboQuant is the requested default local KV-cache strategy. Pines requests the `metalPolarQJL` backend by default, reports requested/active backend and attention path diagnostics, and falls back to MLX packed attention when required by device capability or shape.
+
+The production bridge performs request-scoped local admission before generation. It records the admitted context, memory zones, fallback contract, context assembly plan, RunDecision, calibration sample, and explicit no-cloud-fallback metadata. `compatibility-pair.json` may be green for the pinned runtime pair while model/device/mode compatibility remains unverified; product `Verified` and `Certified` labels require matching real-device evidence.
 
 Device profile defaults from `DeviceProfile`:
 
@@ -215,6 +221,7 @@ Current app-level limits and defaults:
 - Chat attachments are capped at eight files per draft.
 - MCP decoded blob previews are capped at `10 MB`.
 - MCP text output passed back to model context is capped in service code.
+- Provider JSON responses are capped at `32 MB`, ordinary file/audio/batch downloads at `64 MB`, and generated video at `512 MB`.
 - Default agent policy: `8` steps, `6` tool calls, `120` seconds wall time.
 - Normal chat does not advertise every registered tool; Agent mode and MCP sampling have separate policy gates.
 
@@ -222,12 +229,14 @@ Current app-level limits and defaults:
 
 The iOS app links exact maintained MLX fork revisions through `project.yml` and the generated Xcode project:
 
-- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `2064810c5b9b11b5dfdaf1a94ebff940d18fa649`
-- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `02d671a82dbe8d6591ace67f46705b7aa77209eb`
-- Nested `mlx` inside `MLXSwift`: `871d270f518ee96229bfdae31ff7bafa1274bd2c`
-- Nested `mlx-c` inside `MLXSwift`: `8e58e8b4fbb1d36fa3f3c5ccb36d806e88df7398`
+- `MLXSwift`: `https://github.com/RNT56/mlx-swift` at `11bee366b7976a6cc3a110feb4173046fcbc45bf`
+- `MLXSwiftLM`: `https://github.com/RNT56/mlx-swift-lm` at `c649fe25b0d21c9b5d026f1efbc5af044732c0f8`
+- Nested `mlx` inside `MLXSwift`: `7a4e8ac7e81e33b15fb85664d222253af81d3272`
+- Nested `mlx-c` inside `MLXSwift`: `e48f126af5271036402150cc83ce755701d3547e`
 
 These pins are intentional because Pines consumes additive TurboQuant and compatibility APIs not assumed to exist in upstream package releases yet.
+
+The active TurboQuant compatibility pair is recorded in `docs/turboquant-implementation/compatibility-pair.json`. A `green` pair means the pinned runtime pair passed local release gates; it is not a substitute for real-device profile evidence.
 
 Use the helper to move pins:
 
@@ -235,7 +244,7 @@ Use the helper to move pins:
 tools/update-mlx-pins.sh
 ```
 
-CI checks that `project.yml` and `Pines.xcodeproj` agree, that pins are not below known-good minimums, that obsolete revisions are absent, and that nested `mlx`/`mlx-c` revisions match expectations. Do not edit Xcode DerivedData package checkouts.
+CI checks that `project.yml`, `Pines.xcodeproj`, the Xcode package lockfile, `docs/TURBOQUANT.md`, `compatibility-pair.json`, and `MLXRuntimeBridge.turboQuantCompatibilityPairID` agree; that pins are not below known-good minimums; that obsolete revisions are absent; and that nested `mlx`/`mlx-c` revisions match expectations. Do not edit Xcode DerivedData package checkouts.
 
 ## Model Discovery And Downloads
 
@@ -349,6 +358,9 @@ When adding or changing a provider:
 - Parse provider metadata without leaking keys or raw sensitive payloads into logs.
 - Add tests for stream parser edge cases.
 - Keep cloud route selection explicit through `ExecutionRouter`.
+- Preserve provider identity and Keychain account when editing display names or endpoints; blank replacement credentials must retain the existing secret.
+- Keep OpenRouter routing policy typed and normalized. Schema/tool-critical requests must set `require_parameters`, and privacy restrictions must never be silently relaxed.
+- Finalize streamed provider metadata only after the terminal accounting chunk. Persist only the OpenRouter receipt allowlist (route/provider/model/status, usage, and cost), never arbitrary router pipeline/plugin payloads.
 
 ## Vault And Retrieval
 
@@ -401,6 +413,7 @@ MCP rules:
 - Binary resource MIME types must be allowlisted.
 - Sampling runs only when enabled for the server and approved by the user.
 - MCP sampling may use BYOK only when BYOK sampling is enabled for that server.
+- Persist MCP tool safety annotations and treat unannotated tools as remote-state-changing.
 - Global chat execution mode is not implicitly reused for sampling.
 - Pines does not currently advertise MCP roots.
 
