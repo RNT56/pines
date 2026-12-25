@@ -154,6 +154,17 @@ jobs:
         # actions/checkout v7.0.0
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
 
+      - name: Cache SwiftPM dependencies and build
+        # actions/cache v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            swiftpm-build-${{ runner.os }}-${{ runner.arch }}-
+
       - name: Print tool versions
         run: |
           sw_vers
@@ -173,6 +184,18 @@ jobs:
         # actions/checkout v7.0.0
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
 
+      - name: Cache SwiftPM dependencies and build
+        # actions/cache v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-tests-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            swiftpm-tests-${{ runner.os }}-${{ runner.arch }}-
+            swiftpm-build-${{ runner.os }}-${{ runner.arch }}-
+
       - name: Print tool versions
         run: |
           sw_vers
@@ -191,6 +214,18 @@ jobs:
       - name: Checkout
         # actions/checkout v7.0.0
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+
+      - name: Cache SwiftPM dependencies and build
+        # actions/cache v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-core-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            swiftpm-core-${{ runner.os }}-${{ runner.arch }}-
+            swiftpm-build-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Print tool versions
         run: |
@@ -220,6 +255,18 @@ jobs:
 
       - name: Select Xcode and Metal toolchain
         run: bash scripts/ci/select-xcode.sh
+
+      - name: Cache XcodeGen and SwiftPM source packages
+        # actions/cache v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            build/tools/xcodegen
+            build/DerivedData/SourcePackages
+            ~/Library/Caches/org.swift.swiftpm
+          key: xcode-spm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project.yml', 'Package.resolved', 'Pines.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: |
+            xcode-spm-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Prepare pinned XcodeGen
         run: bash scripts/ci/xcodegen.sh --version
