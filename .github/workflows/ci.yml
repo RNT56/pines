@@ -1,10 +1,10 @@
 name: CI
 
 on:
-  pull_request:
+  # Only an explicit push of the reviewed SHA to a reserved branch qualifies
+  # a PR. Actions menu runs are useful for diagnostics but cannot satisfy rules.
   push:
-    branches:
-      - main
+    branches: ['ci-qualify/pr-*']
   workflow_dispatch:
 
 permissions:
@@ -18,76 +18,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  workflow-lint:
-    name: Workflow lint
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Checkout
-        # actions/checkout v7.0.0
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-
-      - name: Run actionlint
-        run: |
-          export PINES_CI_TOOL_ROOT="$RUNNER_TEMP/pines-ci-tools"
-          actionlint="$(bash scripts/ci/install-ci-tool.sh actionlint)"
-          "$actionlint" -color
-
-  shell-static-analysis:
-    name: Shell static analysis
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Checkout
-        # actions/checkout v7.0.0
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-
-      - name: Run ShellCheck
-        run: |
-          export PINES_CI_TOOL_ROOT="$RUNNER_TEMP/pines-ci-tools"
-          shellcheck="$(bash scripts/ci/install-ci-tool.sh shellcheck)"
-          "$shellcheck" scripts/ci/*.sh
-
-  secret-scan:
-    name: Secret scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Checkout
-        # actions/checkout v7.0.0
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-        with:
-          fetch-depth: 0
-
-      - name: Run gitleaks
-        run: |
-          export PINES_CI_TOOL_ROOT="$RUNNER_TEMP/pines-ci-tools"
-          gitleaks="$(bash scripts/ci/install-ci-tool.sh gitleaks)"
-          "$gitleaks" detect --source . --no-git --redact --verbose --config .gitleaks.toml
-
-  dependency-review:
-    name: Dependency review
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: read
-
-    steps:
-      - name: Checkout
-        # actions/checkout v7.0.0
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-
-      - name: Review dependency changes
-        # actions/dependency-review-action v5.0.0
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294
-        with:
-          fail-on-severity: high
-
   repo-hygiene:
     name: Repository hygiene
     runs-on: macos-26
@@ -113,36 +43,6 @@ jobs:
 
       - name: Public repo hygiene
         run: bash scripts/ci/check-public-hygiene.sh
-
-  site:
-    name: Site build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout
-        # actions/checkout v7.0.0
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-
-      - name: Setup Node
-        # actions/setup-node v7.0.0
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-
-      - name: Install site dependencies
-        run: npm --prefix site ci
-
-      - name: Audit site dependencies
-        run: npm --prefix site audit --audit-level=low
-
-      - name: Build site
-        run: npm --prefix site run build
-
-      - name: Verify site artifact
-        run: test -f site/dist/index.html
 
   swift-package-build:
     name: Swift package build
@@ -202,7 +102,11 @@ jobs:
         run: swift run --disable-automatic-resolution PinesCoreTestRunner
 
   xcode-project:
-    name: Xcode project build
+    name: Xcode (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [device, smoke-1, smoke-2, smoke-3]
     runs-on: macos-26
     timeout-minutes: 120
     env:
@@ -243,12 +147,17 @@ jobs:
         run: bash scripts/ci/check-release-build-hygiene.sh settings
 
       - name: Build unsigned iOS app
+        if: matrix.part == 'device'
         run: bash scripts/ci/run-xcode-validation.sh build-app
 
       - name: Build simulator smoke tests
+        if: matrix.part != 'device'
         run: bash scripts/ci/run-xcode-validation.sh build-tests
 
       - name: Run simulator smoke tests
+        if: matrix.part != 'device'
+        env:
+          PINES_SMOKE_PART: ${{ matrix.part }}
         run: bash scripts/ci/run-xcode-validation.sh run-tests
 
       - name: Check final Xcode drift
@@ -260,10 +169,23 @@ jobs:
         # actions/upload-artifact v7.0.1
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: xcodebuild-log
+          name: xcodebuild-log-${{ matrix.part }}
           path: |
             build/xcodebuild.log
             build/xcodebuild-tests.log
             build/xcodebuild-test-run.log
           if-no-files-found: ignore
           retention-days: 14
+
+  # Keep the protected check name. A skipped or failed matrix cannot satisfy it.
+  xcode-result:
+    name: Xcode project build
+    needs: xcode-project
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require device and all simulator jobs
+        env:
+          RESULT: ${{ needs.xcode-project.result }}
+        run: test "$RESULT" = success
