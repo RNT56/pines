@@ -43,3 +43,31 @@ if [ "$status" -ne 2 ]; then
 fi
 
 echo "Xcode UI shard retry tests passed."
+
+# Exercise the real test selection with no Xcode, simulator, network or credentials.
+simulator_id_file="$log_dir/test-partition-$$"
+printf 'fake-device\n' > "$simulator_id_file"
+# shellcheck disable=SC2329
+prepare_test_simulator() { :; }
+# shellcheck disable=SC2329
+cleanup_test_simulator() { :; }
+# shellcheck disable=SC2329
+run_xcode_test_phase() { printf '%s\n' "$3"; }
+
+export CI=false PINES_XCODE_UI_TEST_MODE=smoke PINES_SKIP_SIMULATOR_TEST_RUN=0
+full="$(PINES_SMOKE_PART='' run_tests | sort)"
+split="$(
+  for part in smoke-1 smoke-2 smoke-3; do
+    PINES_SMOKE_PART="$part" run_tests
+  done | sort
+)"
+rm -f "$simulator_id_file"
+if [ "$full" != "$split" ] || [ "$(printf '%s\n' "$full" | wc -l)" -ne 10 ]; then
+  echo "Expected each UI smoke test and the unit suite exactly once." >&2
+  exit 1
+fi
+if PINES_SMOKE_PART=smoke-4 run_ui_tests fake-device 2>/dev/null; then
+  echo "Invalid smoke partition accepted." >&2
+  exit 1
+fi
+echo "Xcode smoke partition tests passed."

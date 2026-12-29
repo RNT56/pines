@@ -236,7 +236,10 @@ run_tests() {
   trap cleanup_test_simulator EXIT INT TERM
   : > "$log_dir/xcodebuild-test-run.log"
   prepare_test_simulator "$simulator_id"
-  run_xcode_test_phase "$simulator_id" "unit tests" -only-testing:PinesTests
+  # Release and local runs have no partition and still execute the entire suite.
+  if [ -z "${PINES_SMOKE_PART:-}" ] || [ "$PINES_SMOKE_PART" = smoke-1 ]; then
+    run_xcode_test_phase "$simulator_id" "unit tests" -only-testing:PinesTests
+  fi
   run_ui_tests "$simulator_id"
   cleanup_test_simulator
   trap - EXIT INT TERM
@@ -265,10 +268,19 @@ run_ui_tests() {
         prepare_ui_test_simulator_base "$simulator_id"
       fi
 
+      local part="${PINES_SMOKE_PART:-}"
+      case "$part" in
+        "") ;;
+        smoke-[123]) part="${part#smoke-}" ;;
+        *) echo "::error::Invalid smoke partition $part" >&2; return 2 ;;
+      esac
       local index=0
       local test
       for test in "${smoke_tests[@]}"; do
         index=$((index + 1))
+        if [ -n "$part" ] && (( (index - 1) % 3 + 1 != part )); then
+          continue
+        fi
         if [ "${CI:-}" = "true" ]; then
           # Xcode's accessibility snapshot service can degrade across independent
           # UI-test invocations on one simulator. Give each shard a clone of the
