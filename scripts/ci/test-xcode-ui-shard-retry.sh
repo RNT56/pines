@@ -58,9 +58,20 @@ export CI=false PINES_XCODE_UI_TEST_MODE=smoke PINES_SKIP_SIMULATOR_TEST_RUN=0
 full="$(PINES_SMOKE_PART='' run_tests | sort)"
 split="$(
   for part in smoke-1 smoke-2 smoke-3; do
-    PINES_SMOKE_PART="$part" run_tests
+    selection="$(PINES_SMOKE_PART="$part" run_tests)"
+    expected=3
+    if [ "$part" = smoke-3 ]; then expected=4; fi
+    if [ "$(printf '%s\n' "$selection" | wc -l)" -ne "$expected" ]; then
+      echo "Unexpected selection size for $part" >&2
+      exit 1
+    fi
+    printf '%s\n' "$selection"
   done | sort
 )"
+if ! PINES_SMOKE_PART=smoke-1 run_tests | grep -Fx -- '-only-testing:PinesTests' >/dev/null; then
+  echo "Expected the unit suite on smoke-1." >&2
+  exit 1
+fi
 rm -f "$simulator_id_file"
 if [ "$full" != "$split" ] || [ "$(printf '%s\n' "$full" | wc -l)" -ne 10 ]; then
   echo "Expected each UI smoke test and the unit suite exactly once." >&2

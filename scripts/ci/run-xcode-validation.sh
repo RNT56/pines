@@ -251,18 +251,20 @@ run_ui_tests() {
 
   case "$mode" in
     smoke)
+      # Prefix each journey with its CI job. Balanced from job 160087960721
+      # including clone time and the unit suite on smoke-1. Keep serial order.
       local smoke_tests=(
-        "PinesUITests/PinesUITests/testLaunchNavigateTabsCreateChatAndTypeDraft"
-        "PinesUITests/PinesUITests/testAccessibilityTextSizeKeepsPrimarySurfacesReachable"
+        "smoke-2:PinesUITests/PinesUITests/testLaunchNavigateTabsCreateChatAndTypeDraft"
+        "smoke-1:PinesUITests/PinesUITests/testAccessibilityTextSizeKeepsPrimarySurfacesReachable"
         # Keep Artifact journeys split: accessibility snapshot latency can
         # accumulate inside one long UI-test process even on a fresh clone.
-        "PinesUITests/PinesUITests/testArtifactsLibraryAndDetail"
-        "PinesUITests/PinesUITests/testArtifactsImageStudioConfiguration"
-        "PinesUITests/PinesUITests/testArtifactsVideoConfiguration"
-        "PinesUITests/PinesUITests/testArtifactsSpeechConfiguration"
-        "PinesUITests/PinesUITests/testArtifactsResearchConfiguration"
-        "PinesUITests/PinesUITests/testArtifactsResearchComposerFlow"
-        "PinesUITests/PinesUITests/testArtifactsRunningResearch"
+        "smoke-2:PinesUITests/PinesUITests/testArtifactsLibraryAndDetail"
+        "smoke-3:PinesUITests/PinesUITests/testArtifactsImageStudioConfiguration"
+        "smoke-2:PinesUITests/PinesUITests/testArtifactsVideoConfiguration"
+        "smoke-3:PinesUITests/PinesUITests/testArtifactsSpeechConfiguration"
+        "smoke-3:PinesUITests/PinesUITests/testArtifactsResearchConfiguration"
+        "smoke-1:PinesUITests/PinesUITests/testArtifactsResearchComposerFlow"
+        "smoke-3:PinesUITests/PinesUITests/testArtifactsRunningResearch"
       )
       if [ "${CI:-}" = "true" ]; then
         prepare_ui_test_simulator_base "$simulator_id"
@@ -271,16 +273,17 @@ run_ui_tests() {
       local part="${PINES_SMOKE_PART:-}"
       case "$part" in
         "") ;;
-        smoke-[123]) part="${part#smoke-}" ;;
+        smoke-[123]) ;;
         *) echo "::error::Invalid smoke partition $part" >&2; return 2 ;;
       esac
       local index=0
-      local test
-      for test in "${smoke_tests[@]}"; do
+      local entry test
+      for entry in "${smoke_tests[@]}"; do
         index=$((index + 1))
-        if [ -n "$part" ] && (( (index - 1) % 3 + 1 != part )); then
+        if [ -n "$part" ] && [ "${entry%%:*}" != "$part" ]; then
           continue
         fi
+        test="${entry#*:}"
         if [ "${CI:-}" = "true" ]; then
           # Xcode's accessibility snapshot service can degrade across independent
           # UI-test invocations on one simulator. Give each shard a clone of the
