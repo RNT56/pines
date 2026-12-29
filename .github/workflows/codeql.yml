@@ -1,6 +1,10 @@
 name: CodeQL
 
 on:
+  # Only an explicit push of the reviewed SHA to a reserved branch qualifies
+  # a PR. Actions menu runs are useful for diagnostics but cannot satisfy rules.
+  push:
+    branches: ['ci-qualify/pr-*']
   workflow_dispatch:
 
 permissions:
