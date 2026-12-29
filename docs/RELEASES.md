@@ -4,7 +4,22 @@
 
 ## CI
 
-CI runs on pull requests, pushes to `main`, and manual dispatch.
+Quick checks run on pull requests and pushes to `main`. Before merging, dispatch
+CI and CodeQL against the **latest PR branch**. Repeat after any new commit.
+An external contributor branch must first be reviewed and mirrored to a trusted
+branch in this repository. Verify all required checks on the exact revision.
+If a workflow is inactive, a maintainer must enable it before dispatch.
+
+```sh
+gh workflow run ci.yml --ref "$branch"
+gh workflow run codeql.yml --ref "$branch"
+```
+
+CI runs the device build alongside three simulator jobs, each with its own
+simulator build. Unit tests run on the first simulator job. The UI tests are
+distributed round-robin. The protected Xcode check requires all four results.
+Local and release validation run all tests on one machine by default.
+Run MLX Upstream Sync explicitly when reviewing upstream changes.
 
 Jobs:
 
@@ -21,7 +36,7 @@ Jobs:
 
 The Xcode job uses the `macos-26` GitHub-hosted runner and prefers the image-maintained stable `/Applications/Xcode.app`; versioned stable installs are fallbacks and prerelease installs are last. This avoids silently selecting the oldest versioned Xcode from the runner image. The job verifies the full iOS and watchOS build destinations needed by the `Pines` and `PinesWatch` schemes before running project validation. SDK visibility from `xcodebuild -showsdks` is not sufficient for the generic device builds on hosted runners, so the workflow installs missing platform payloads only when the actual scheme destinations are unavailable. CI requires an available iPhone simulator for runtime smoke tests; local runs can still skip simulator execution with `PINES_SKIP_SIMULATOR_TEST_RUN=1`. Regenerate `Pines.xcodeproj` with `bash scripts/ci/xcodegen.sh generate`; the wrapper pins XcodeGen `2.45.4` and verifies the release checksum so local and CI scheme output stay aligned.
 
-The CodeQL workflow runs separately from the main CI gate on pull requests, pushes to `main`, a weekly schedule, and manual dispatch. Swift analysis uses a manual Xcode build so the database is built from the app target, while JavaScript/TypeScript analysis covers the Netlify/Astro site.
+The CodeQL workflow runs separately by manual dispatch. Swift analysis uses a manual Xcode build so the database is built from the app target, while JavaScript/TypeScript analysis covers the Netlify/Astro site.
 
 The release workflow uses the same Xcode validation phases as CI, verifies the iOS and watchOS scheme destinations before installing missing platforms, runs SwiftPM and Xcode with automatic package resolution disabled, validates the site build, builds an unsigned iOS archive from the committed deployment graph, and packages source artifacts. Keep both package lockfiles, `scripts/ci/select-xcode.sh`, `scripts/ci/run-xcode-validation.sh`, `scripts/ci/ensure-xcode-platforms.sh`, `ci.yml`, `codeql.yml`, and `release.yml` aligned when adding required checks.
 
@@ -52,7 +67,7 @@ Release bundles must include the repository `LICENSE`, `NOTICE`, and `THIRD_PART
 
 ## Manual Release
 
-The release workflow also supports manual dispatch with a `tag` input. Use this only when the tag already exists or when the workflow should create/update assets for that tag.
+Publishing requires an explicit dispatch against an existing tag. After verifying the tag, run `gh workflow run release.yml --ref main -f tag=v0.1.1` with the intended version. Pushing the tag alone does not publish.
 
 ## Current Artifact Policy
 
