@@ -17,7 +17,10 @@ gh workflow run codeql.yml --ref "$branch"
 
 CI runs the device build alongside three simulator jobs, each with its own
 simulator build. Unit tests run on the first simulator job. The UI tests are
-distributed round-robin. The protected Xcode check requires all four results.
+grouped by measured duration, including clone time. The first job runs two UI
+tests alongside the unit suite, the second runs three UI tests and the third
+runs four. Recheck the balance after large runtime changes. The protected
+Xcode check requires all four results.
 Local and release validation run all tests on one machine by default.
 Run MLX Upstream Sync explicitly when reviewing upstream changes.
 
